@@ -30,34 +30,6 @@ Then open http://localhost:8000/knowledge_graph_app.html in your browser.
 
 > A local HTTP server is required because the app fetches `.tex` and `.json` files at runtime.
 
-## Project Structure
-
-```
-├── README.md                       # This file
-├── CLAUDE.md                       # Project context for AI assistants
-├── .gitignore
-├── 0.Download_SO-CPR_data.R        # Download SO-CPR dataset via BlueAnt
-├── 1.Annotate_taxons.R             # Taxonomic annotation
-├── 2.Indices_calculation.R         # Biodiversity indices
-├── 3.Network_analysis.R            # Co-occurrence network analysis
-├── 4.Sampled segments.R            # Sampling effort analysis
-├── process_blueant_sources.R       # Extract metadata from BlueAnt sources
-├── generate_latex_docs.py          # Auto-generate LaTeX documentation
-├── create_knowledge_graph.py       # Build knowledge graph JSON
-├── visualize_knowledge_graph.R     # R-based graph visualization
-├── data_models/
-│   ├── knowledge_graph_app.html    # Interactive D3.js knowledge graph
-│   ├── blueant_all_sources.json    # All 106 sources with metadata
-│   ├── knowledge_graph.json        # Graph structure for R visualization
-│   ├── SO-CPR.tex                  # Detailed SO-CPR data model (template)
-│   ├── SO-CPR.yaml                 # SO-CPR YAML data model
-│   ├── *.tex                       # LaTeX documentation per source (~106 files)
-│   ├── DATA_LINKAGE_FRAMEWORK.md   # Cross-dataset linkage strategy
-│   ├── GLOSSARY.md                 # Terms and definitions
-│   └── README.md                   # Data models index
-└── SO-CPR_RawData_BlueAnt/         # Downloaded data (gitignored)
-```
-
 ## Data Model Structure
 
 Each data source is documented in a LaTeX file with standardized sections:
