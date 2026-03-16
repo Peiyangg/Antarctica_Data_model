@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Shuttle Radar Topography Mission elevation data SRTMGL1 V3}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} Shuttle\textbackslash{}_Radar\textbackslash{}_Topography\textbackslash{}_Mission\textbackslash{}_elevation\textbackslash{}_data\textbackslash{}_SRTMGL1\textbackslash{}_V3
+    \item \textbf{BlueAnt Category:} TOPOGRAPHY
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Shuttle Radar Topography Mission elevation data SRTMGL1 V3
+    \item \textbf{License:} Please cite, see https://lpdaac.usgs.gov/node/51
+    \item \textbf{Authentication:} Requires Earthdata login, see https://urs.earthdata.nasa.gov/
+\end{itemize}
+
+\section{Description}
+Global 1-arc-second topographic data generated from NASA's Shuttle Radar Topography Mission. Version 3.0 (aka SRTM Plus or Void Filled) removes all of the void areas by incorporating data from other sources such as the ASTER GDEM.
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{https://e4ftl01.cr.usgs.gov/MEASURES/SRTMGL1.003/2000.02.11/}{https://e4ftl01.cr.usgs.gov/MEASURES/SRTMGL1.003/2000.02.11/...}
+    \item \textbf{Documentation URL:} \href{https://lpdaac.usgs.gov/dataset_discovery/measures/measures_products_table/srtmgl1_v003}{https://lpdaac.usgs.gov/dataset\textbackslash{}_discovery/measures/measures\textbackslash{}_...}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\section{Citation}
+NASA JPL. (2013). NASA Shuttle Radar Topography Mission Global 1 arc second [Data set]. NASA LP DAAC. https://doi.org/10.5067/measures/srtm/srtmgl1.003
+
+\section{Notes}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Postprocessing Required:} No
+    \item This is a metadata-only documentation. Download data via BlueAnt to inspect full structure.
+\end{itemize}
+
+\end{document}

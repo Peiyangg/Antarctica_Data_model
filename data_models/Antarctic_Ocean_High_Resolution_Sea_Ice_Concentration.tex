@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Antarctic Ocean High Resolution Sea Ice Concentration}
+\author{Copernicus Marine Service}
+\date{Documented: March 16, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} SEAICE\_ANT\_PHY\_AUTO\_L3\_NRT\_011\_012
+    \item \textbf{Catalog:} Copernicus Marine Service (CMEMS)
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Antarctic Ocean High Resolution Sea Ice Information
+    \item \textbf{Provider:} MET Norway / CMEMS Sea Ice TAC
+    \item \textbf{DOI:} \href{https://doi.org/10.48670/mds-00320}{10.48670/mds-00320}
+    \item \textbf{License:} Copernicus Marine Service licence
+    \item \textbf{Citation:} E.U. Copernicus Marine Service Information; SEAICE\_ANT\_PHY\_AUTO\_L3\_NRT\_011\_012.
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+High-resolution sea ice concentration product for the Antarctic Ocean combining Sentinel-1 Synthetic Aperture Radar (SAR) imagery with AMSR2 passive microwave radiometer data. Achieves finer spatial detail than passive-microwave-only products by leveraging SAR's ability to resolve ice features at sub-kilometre scales.
+
+\subsection{Method}
+The algorithm fuses dual-polarized (HH/HV) Sentinel-1 SAR EW and IW mode data with AMSR2 brightness temperatures. Machine learning classification distinguishes open water, thin ice, and consolidated ice cover. Output is generated on a polar stereographic grid.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} 2019
+    \item \textbf{Temporal Resolution:} Daily
+    \item \textbf{Update Frequency:} Near-real-time (daily)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Antarctic Ocean
+    \item \textbf{Spatial Resolution:} $\sim$1 km (SAR-based)
+    \item \textbf{Projection:} Polar Stereographic
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} NetCDF
+    \item \textbf{Key Variables:} ice\_concentration, status\_flag, confidence\_level
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item High spatial resolution from SAR ($\sim$1 km vs 25 km passive microwave)
+    \item All-weather, day/night capability (SAR + microwave)
+    \item Improved coastal and marginal ice zone detail
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{SAR coverage gaps:} Sentinel-1 does not provide continuous Antarctic coverage
+    \item \textbf{Short record:} Available from 2019 only
+    \item \textbf{Algorithm maturity:} Relatively new product; validation ongoing
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Passive microwave alternative:} NSIDC-0051, AMSR2 ASI 6.25 km
+    \item \textbf{Global NRT product:} SEAICE\_GLO\_SEAICE\_L4\_NRT\_OBSERVATIONS\_011\_001
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Documentation:} \href{https://data.marine.copernicus.eu/product/SEAICE_ANT_PHY_AUTO_L3_NRT_011_012/description}{CMEMS Product Page}
+    \item \textbf{Download Method:} Copernicus Marine Toolbox
+\end{itemize}
+
+\end{document}

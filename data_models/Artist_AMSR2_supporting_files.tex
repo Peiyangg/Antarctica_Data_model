@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Artist AMSR2 supporting files}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} Artist\_AMSR2\_support
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} ARTIST AMSR2 Supporting Files
+    \item \textbf{Provider:} University of Bremen
+    \item \textbf{License:} Citation required (cite parent dataset)
+\end{itemize}
+
+\section{Description}
+Grid coordinate files and land masks for the ARTIST Sea Ice (ASI) algorithm AMSR2 products. Required for georeferencing AMSR-E 6.25 km, AMSR2 6.25 km, and AMSR2 3.125 km sea ice concentration data.
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Grid coordinates:} Latitude/longitude arrays for 6.25 km and 3.125 km grids
+    \item \textbf{Land masks:} Binary land/ocean masks at corresponding resolutions
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Parent datasets:} AMSR-E ASI 6.25 km, AMSR2 ASI 6.25 km, AMSR2 ASI 3.125 km
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URLs:} Grid coordinates and land masks from \href{https://seaice.uni-bremen.de/}{University of Bremen}
+    \item \textbf{Documentation:} \href{https://seaice.uni-bremen.de/sea-ice-concentration/}{Bremen Sea Ice Concentration}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

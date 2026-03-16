@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Near-Real-Time NOAA/NSIDC Climate Data Record of Passive Microwave Sea Ice Concentration, Version 2}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} G10016\_V2
+    \item \textbf{Version:} 2
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Near-Real-Time NOAA/NSIDC Climate Data Record of Passive Microwave Sea Ice Concentration, Version 2
+    \item \textbf{Provider:} NOAA / NSIDC
+    \item \textbf{DOI:} \href{https://doi.org/10.7265/tgam-yv28}{10.7265/tgam-yv28}
+    \item \textbf{License:} Citation required
+    \item \textbf{Citation:} Meier, W.N. et al. (2021) Near-Real-Time NOAA/NSIDC CDR of Passive Microwave Sea Ice Concentration, Version 2. NSIDC.
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+Near-real-time extension of the NOAA/NSIDC Climate Data Record (G02202), filling the temporal gap between CDR reprocessing cycles (every 3--6 months). Uses the same NT+BT combined algorithm for consistency with the final CDR.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Coverage:} Most recent data not yet in the final CDR
+    \item \textbf{Temporal Resolution:} Daily and monthly
+    \item \textbf{Update Frequency:} Daily (NRT)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Both polar regions
+    \item \textbf{Spatial Resolution:} 25 km $\times$ 25 km
+    \item \textbf{Projection:} NSIDC Polar Stereographic
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} NetCDF (CF-compliant)
+    \item \textbf{Variables:} CDR sea ice concentration, NT concentration, BT concentration, QC flags
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Preliminary:} Uses near-real-time ancillary data; final CDR uses reanalysis-quality inputs
+    \item Superseded by final CDR once reprocessing occurs
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Final CDR:} NOAA/NSIDC CDR V4 (G02202)
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{https://noaadata.apps.nsidc.org/NOAA/G10016_V2/south/daily/}{NOAA@NSIDC (daily)} and \href{https://noaadata.apps.nsidc.org/NOAA/G10016_V2/south/monthly/}{monthly}
+    \item \textbf{Documentation:} \href{https://nsidc.org/data/g10016/versions/2}{NSIDC Product Page}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

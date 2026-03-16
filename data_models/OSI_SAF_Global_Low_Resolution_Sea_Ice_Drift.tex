@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ OSI SAF Global Low Resolution Sea Ice Drift}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} OSI-405-c
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} OSI SAF Global Low Resolution Sea Ice Drift
+    \item \textbf{Provider:} EUMETSAT OSI SAF
+    \item \textbf{DOI:} 10.15770/EUM\_SAF\_OSI\_NRT\_2007
+    \item \textbf{License:} Citation required
+    \item \textbf{Citation:} EUMETSAT OSI SAF, Global Low Resolution Sea Ice Drift (OSI-405-c).
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+Sea ice motion vectors derived from pairs of satellite images using the Continuous Maximum Cross-Correlation (CMCC) method. The merged multi-sensor product combines passive microwave imagery (SSMIS, AMSR2) to produce 48-hour displacement vectors.
+\subsection{Method}
+Pairs of brightness temperature images separated by 48 hours are compared using the CMCC algorithm, which estimates sub-pixel displacement. Individual single-sensor drift fields are merged into a combined product.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} 2006
+    \item \textbf{Temporal Resolution:} Daily (48-hour displacement vectors)
+    \item \textbf{Update Frequency:} Daily (near-real-time)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Global (Arctic and Antarctic)
+    \item \textbf{Spatial Resolution:} $\sim$62.5 km (low resolution)
+    \item \textbf{Projection:} Polar Stereographic
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} NetCDF
+    \item \textbf{Key Variables:} dX, dY (displacement components in km), status\_flag, quality\_flag
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item Multi-sensor merged product improves coverage
+    \item Consistent time series for ice dynamics studies
+    \item Near-real-time availability
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Low resolution:} 62.5 km grid misses small-scale motion
+    \item \textbf{Coastal zones:} Land contamination near coastlines
+    \item \textbf{Summer melt:} Reduced accuracy during melt season due to wet ice surface
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{High-resolution alternative:} OSI SAF Medium Resolution Sea Ice Drift
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source:} \href{https://thredds.met.no/thredds/catalog/osisaf/met.no/ice/drift_lr/merged/catalog.html}{MET Norway THREDDS}
+    \item \textbf{Documentation:} \href{https://osi-saf.eumetsat.int/products/osi-405-c}{OSI SAF Product Page}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

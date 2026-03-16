@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ NSIDC passive microwave supporting files}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} NSIDC\_PM\_support
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} NSIDC Passive Microwave Supporting Files
+    \item \textbf{Provider:} NSIDC
+    \item \textbf{License:} Citation required (cite parent dataset)
+\end{itemize}
+
+\section{Description}
+Grid definition files, coordinate arrays, and land masks for the NSIDC polar stereographic grid used by NSIDC-0051, NSIDC-0081, and other passive microwave products. Required for georeferencing the binary sea ice concentration data.
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Contents:} Grid coordinates (latitude/longitude arrays), land masks, region masks, grid cell area files
+    \item \textbf{Projection:} NSIDC Polar Stereographic (25 km, true at 70\textdegree)
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Parent datasets:} NSIDC-0051, NSIDC-0081
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{ftp://sidads.colorado.edu/pub/DATASETS/seaice/polar-stereo/tools/}{NSIDC FTP}
+    \item \textbf{Documentation:} \href{https://nsidc.org/data/nsidc-0051/versions/2}{NSIDC-0051 Product Page}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

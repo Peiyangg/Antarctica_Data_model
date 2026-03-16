@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Sea Ice Concentrations from Nimbus-7 SMMR and DMSP SSM/I-SSMIS Passive Microwave Data, Version 2}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} NSIDC-0051
+    \item \textbf{Version:} 2
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Sea Ice Concentrations from Nimbus-7 SMMR and DMSP SSM/I-SSMIS Passive Microwave Data, Version 2
+    \item \textbf{Provider:} NASA National Snow and Ice Data Center Distributed Active Archive Center (NSIDC DAAC)
+    \item \textbf{DOI:} \href{https://doi.org/10.5067/MPYG15WAA4WX}{10.5067/MPYG15WAA4WX}
+    \item \textbf{License:} Citation required
+    \item \textbf{Citation:} DiGirolamo, N.E. et al. (2022, updated yearly) Sea Ice Concentrations from Nimbus-7 SMMR and DMSP SSM/I-SSMIS Passive Microwave Data, Version 2. NSIDC DAAC.
+    \item \textbf{Authentication:} Requires NASA Earthdata login + NSIDC\_DATAPOOL\_OPS authorisation
+\end{itemize}
+
+\section{Description}
+
+\subsection{Summary}
+The longest continuous satellite-derived sea ice concentration record, produced using the NASA Team algorithm applied to passive microwave brightness temperatures. This quality-controlled, science-quality dataset is the standard reference for sea ice concentration research in both polar regions.
+
+\subsection{Algorithm}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Algorithm:} NASA Team (Cavalieri et al. 1984) --- uses polarisation and spectral gradient ratios of passive microwave brightness temperatures
+    \item \textbf{Sensors:} Nimbus-7 SMMR (1978--1987), DMSP SSM/I (F8, F11, F13; 1987--2007), DMSP SSMIS (F17; 2006--present)
+    \item \textbf{Processing:} Annual quality-controlled reprocessing with inter-sensor calibration
+\end{itemize}
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} 1 October 1978
+    \item \textbf{End Date:} Present (updated annually)
+    \item \textbf{Temporal Resolution:} Daily and monthly
+    \item \textbf{Update Frequency:} Annual reprocessing
+    \item \textbf{Gap:} August 1987 (SMMR--SSM/I transition)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Both polar regions (Arctic and Antarctic)
+    \item \textbf{Spatial Resolution:} 25 km $\times$ 25 km
+    \item \textbf{Projection:} NSIDC Polar Stereographic (true at 70\textdegree S for Southern Hemisphere)
+    \item \textbf{Grid Size:} 316 $\times$ 332 pixels (Southern Hemisphere)
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} Flat binary files (.bin) with 300-byte header
+    \item \textbf{Variables:} Sea ice concentration (0--100\%), with quality flags for land, coast, missing data, and pole hole
+    \item \textbf{Value encoding:} Scaled integer (0--250 = 0--100\% concentration; 251--255 = flags)
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item Longest continuous satellite sea ice record ($>$45 years)
+    \item Inter-sensor calibrated for consistent long-term trend analysis
+    \item Extensively validated and widely used in climate research
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Land spillover:} Coastal pixels may be contaminated by land emission
+    \item \textbf{Weather effects:} Atmospheric moisture can cause false ice signals in open ocean
+    \item \textbf{Thin ice underestimation:} Algorithm tends to underestimate concentration of thin/new ice
+    \item \textbf{Summer melt:} Surface melt ponds cause underestimation during summer
+    \item \textbf{Pole hole:} Data gap at the pole due to satellite orbit inclination (varies by sensor)
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Near-real-time version:} NSIDC-0081 (same algorithm, preliminary data)
+    \item \textbf{Supporting files:} NSIDC passive microwave grids and tools
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{https://cmr.earthdata.nasa.gov/virtual-directory/collections/C3177837840-NSIDC_CPRD/temporal}{NASA Earthdata}
+    \item \textbf{Documentation:} \href{https://nsidc.org/data/nsidc-0051/versions/2}{NSIDC Product Page}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

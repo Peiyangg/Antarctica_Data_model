@@ -1,0 +1,84 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Antarctic Sea Ice Extent from Reanalysis}
+\author{Copernicus Marine Service}
+\date{Documented: March 16, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} ANTARCTIC\_OMI\_SI\_extent
+    \item \textbf{Catalog:} Copernicus Marine Service (CMEMS)
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Antarctic Sea Ice Extent from Reanalysis
+    \item \textbf{Provider:} Mercator Ocean International / CMEMS
+    \item \textbf{License:} Copernicus Marine Service licence
+    \item \textbf{Citation:} E.U. Copernicus Marine Service Information; ANTARCTIC\_OMI\_SI\_extent.
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+Ocean Monitoring Indicator (OMI) for Antarctic sea ice extent. Derived from ocean grid cells with at least 15\% sea ice concentration, cumulated over the entire Southern Hemisphere (excluding ice lakes). Provides a single time series metric for monitoring large-scale variability, mean state, and long-term trends in Antarctic sea ice.
+
+\subsection{Method}
+Based on the ``multi-product'' ensemble approach (GLOBAL\_MULTIYEAR\_PHY\_ENS\_001\_031), combining multiple ocean reanalysis products. Annual mean sea ice extent and linear trends are computed from the ensemble. Expressed in millions of km$^2$ and in \%/decade relative to the start of the time series.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} 1993
+    \item \textbf{End Date:} Near-real-time
+    \item \textbf{Temporal Resolution:} Annual means (derived from daily/monthly fields)
+    \item \textbf{Update Frequency:} Annual
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Southern Hemisphere (Antarctic sea ice zone)
+    \item \textbf{Type:} Integrated indicator (single time series, not gridded)
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} NetCDF / CSV
+    \item \textbf{Key Variables:} sea\_ice\_extent (10$^6$ km$^2$), trend (10$^6$ km$^2$/decade)
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item Ensemble approach reduces single-model biases
+    \item Ready-to-use climate indicator
+    \item Consistent methodology from 1993 to present
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Reanalysis-based:} Not a direct observation; depends on model assimilation quality
+    \item \textbf{15\% threshold:} Extent metric sensitive to the concentration threshold chosen
+    \item \textbf{Pre-satellite era:} Does not extend before 1993 (altimetry era)
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Observation-based concentration:} NSIDC-0051, NOAA CDR, OSI SAF
+    \item \textbf{Ensemble source:} GLOBAL\_MULTIYEAR\_PHY\_ENS\_001\_031
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Documentation:} \href{https://data.marine.copernicus.eu/product/ANTARCTIC_OMI_SI_extent/description}{CMEMS Product Page}
+    \item \textbf{Download Method:} Copernicus Marine Toolbox
+\end{itemize}
+
+\end{document}

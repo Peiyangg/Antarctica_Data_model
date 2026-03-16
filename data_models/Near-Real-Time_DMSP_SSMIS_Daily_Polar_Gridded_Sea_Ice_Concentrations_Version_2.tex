@@ -1,0 +1,79 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Near-Real-Time DMSP SSMIS Daily Polar Gridded Sea Ice Concentrations, Version 2}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} NSIDC-0081
+    \item \textbf{Version:} 2
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Near-Real-Time DMSP SSMIS Daily Polar Gridded Sea Ice Concentrations, Version 2
+    \item \textbf{Provider:} NASA NSIDC DAAC
+    \item \textbf{DOI:} \href{https://doi.org/10.5067/YTTHO2FJQ97K}{10.5067/YTTHO2FJQ97K}
+    \item \textbf{License:} Citation required
+    \item \textbf{Citation:} Meier, W.N. et al. (2021) Near-Real-Time DMSP SSMIS Daily Polar Gridded Sea Ice Concentrations, Version 2. NSIDC DAAC.
+    \item \textbf{Authentication:} Requires NASA Earthdata login
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+Near-real-time (NRT) passive microwave sea ice concentration product using the NASA Team algorithm, providing preliminary daily data within $\sim$1 day of acquisition. Designed as the operational complement to the quality-controlled NSIDC-0051 product.
+
+\subsection{Algorithm}
+Same NASA Team algorithm as NSIDC-0051, but applied without the full quality-control reprocessing. Data are overwritten by the quality-controlled version (NSIDC-0051) once annual reprocessing is complete.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Coverage:} Near-real-time (most recent data, typically within 1 day of acquisition)
+    \item \textbf{Temporal Resolution:} Daily
+    \item \textbf{Update Frequency:} Daily
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Both polar regions
+    \item \textbf{Spatial Resolution:} 25 km $\times$ 25 km
+    \item \textbf{Projection:} NSIDC Polar Stereographic
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} Flat binary files (.bin)
+    \item \textbf{Variables:} Sea ice concentration (0--100\%) with quality flags
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Preliminary data:} Not fully quality-controlled; may contain artefacts corrected in NSIDC-0051
+    \item Same algorithm limitations as NSIDC-0051 (land spillover, weather effects, thin ice underestimation)
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Quality-controlled version:} NSIDC-0051 (annual reprocessed)
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{https://cmr.earthdata.nasa.gov/virtual-directory/collections/C3177838875-NSIDC_CPRD/temporal}{NASA Earthdata}
+    \item \textbf{Documentation:} \href{https://nsidc.org/data/nsidc-0081/versions/2}{NSIDC Product Page}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

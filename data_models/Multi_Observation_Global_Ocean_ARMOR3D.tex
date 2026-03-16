@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Multi Observation Global Ocean ARMOR3D}
+\author{Copernicus Marine Service}
+\date{Documented: March 16, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} MULTIOBS\_GLO\_PHY\_TSUV\_3D\_MYNRT\_015\_012
+    \item \textbf{Catalog:} Copernicus Marine Service (CMEMS)
+    \item \textbf{BlueAnt Category:} OCEANOGRAPHIC
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Multi Observation Global Ocean 3D Temperature Salinity Height Geostrophic Current and Mixed Layer Depth
+    \item \textbf{Provider:} CLS / Mercator Ocean International
+    \item \textbf{DOI:} \href{https://doi.org/10.48670/moi-00052}{10.48670/moi-00052}
+    \item \textbf{License:} Copernicus Marine Service licence
+    \item \textbf{Citation:} E.U. Copernicus Marine Service Information; MULTIOBS\_GLO\_PHY\_TSUV\_3D\_MYNRT\_015\_012.
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+ARMOR3D is a multi-observation global ocean analysis product that combines satellite observations (altimetry, SST, SSS) with in-situ profiles (Argo) using statistical methods to produce 3D fields of temperature, salinity, geostrophic currents, and mixed layer depth. It is observation-driven rather than model-driven, making it complementary to model reanalyses like GLORYS12.
+
+\subsection{Method}
+Uses optimal interpolation combining satellite-derived surface fields with in-situ vertical profiles. Satellite altimetry provides dynamic height information that constrains subsurface structure through statistical relationships (synthetic profiles). Weekly fields are produced on a regular 1/8\textdegree{} grid with 50 depth levels.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} 1 January 1993
+    \item \textbf{End Date:} Near-real-time
+    \item \textbf{Temporal Resolution:} Weekly
+    \item \textbf{Update Frequency:} Weekly (NRT), annual reprocessing (MY)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Global ocean
+    \item \textbf{Spatial Resolution:} 1/8\textdegree{} ($\sim$12.5 km)
+    \item \textbf{Vertical Levels:} 50 standard levels (surface to bottom)
+    \item \textbf{Projection:} Regular latitude-longitude grid
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} NetCDF
+    \item \textbf{Key Variables:} to (temperature), so (salinity), ugo/vgo (geostrophic currents), mlotst (mixed layer depth), zo (steric height)
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item Observation-driven (no model biases)
+    \item Combines satellite coverage with in-situ vertical resolution
+    \item Weekly temporal resolution captures seasonal and interannual variability
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Under-ice:} No satellite altimetry or SST under sea ice; relies on sparse Argo profiles
+    \item \textbf{Deep ocean:} Limited by in-situ sampling density below 2000 m
+    \item \textbf{Statistical method:} Cannot capture transient events not resolved by the correlation structure
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Model-based alternative:} GLORYS12 (GLOBAL\_MULTIYEAR\_PHY\_001\_030)
+    \item \textbf{In-situ source:} Argo profile data
+    \item \textbf{Altimetry source:} CMEMS global gridded SSH
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Documentation:} \href{https://data.marine.copernicus.eu/product/MULTIOBS_GLO_PHY_TSUV_3D_MYNRT_015_012/description}{CMEMS Product Page}
+    \item \textbf{Download Method:} Copernicus Marine Toolbox
+\end{itemize}
+
+\end{document}

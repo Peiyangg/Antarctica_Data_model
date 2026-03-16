@@ -1,0 +1,120 @@
+DATASET_ID: SO-CPR_AADC-00099
+VERSION: 12 (downloaded 2025-08-29)
+
+METADATA:
+  Title: Southern Ocean Continuous Plankton Recorder Zooplankton Records
+  Provider: Australian Antarctic Data Centre (AADC)
+  DOI: 10.26179/r7sm-9y85
+  License: CC BY 4.0
+  Citation: Kitchener, J. and Hosie, G. (2024)
+  Contact: socpr@aad.gov.au
+
+DESCRIPTION:
+  Summary: |
+    Continuous Plankton Recorder (CPR) surveys mapping spatial-temporal 
+    patterns of zooplankton biodiversity in the Southern Ocean
+  Collection_Method: |
+    Opportunistic sampling from research vessels. CPR device towed behind 
+    ships records continuous plankton data. Each tow divided into ~5 nautical 
+    mile segments for analysis.
+  Sampling_Design: Opportunistic (vessel-dependent, not systematic grid)
+  Ongoing: Yes (since June 1990)
+  
+TEMPORAL_COVERAGE:
+  Start_Date: 1990-06
+  End_Date: 2023 (in current version)
+  Span_Years: 33
+  Update_Frequency: Irregular/Annual (as new tows are analyzed)
+  Update_Lag: ~1-2 years (sample collection → QA/QC → publication)
+  Last_Revision: 2025-04-08
+
+SPATIAL_COVERAGE:
+  Region: Southern Ocean (circumpolar)
+  Latitude_Range: [-77.41, -38.78] # degrees South
+  Longitude_Range: [-180, 180] # degrees
+  Coordinate_System: WGS84
+  Spatial_Resolution: ~5 nautical miles per segment
+
+DATA_STRUCTURE:
+  Format: Tabular (CSV/TSV)
+  Size_MB: 37
+  Rows: 56300 # segments
+  Columns: 311
+  
+  Hierarchical_Structure:
+    Level_1: Tow (n=931 unique tows)
+    Level_2: Segment (n=56300, ~5nm each)
+    
+  Column_Groups:
+    Identifiers:
+      - Tow_Number
+      - Segment_No
+      - Ship_Code
+    
+    Temporal: # Key for temporal linking
+      - Date
+      - Time  
+      - Year
+      - Month
+      - Season
+      
+    Spatial: # Key for spatial linking
+      - Latitude
+      - Longitude
+      
+    Sample_Metadata:
+      - Segment_Length
+      
+    Environmental: # Linkable to external climate/ocean data
+      - Water_Temperature: {range: [-1.94, 19.59], unit: "°C"}
+      - Salinity: {range: [32.02, 35.63], unit: "PSU"}
+      - Phytoplankton_Colour_Index: {type: "categorical"}
+      - Fluorescence: {unit: "arbitrary"}
+      - Photosynthetically_Active_Radiation: {unit: "μE m⁻² s⁻¹"}
+      
+    Derived_Metrics:
+      - Total_abundance: {description: "Total zooplankton count per segment"}
+      
+    Species_Abundance: # 294 columns
+      Count: 294
+      Type: Integer (counts per segment)
+      Taxonomic_Levels: Mixed (species, genus, family, life stages)
+      Major_Groups:
+        - Copepoda (16+ taxa)
+        - Euphausiidae (57 taxa, including life stages)
+        - Chaetognatha
+        - Amphipoda
+        - Pteropoda
+        - Appendicularia
+        - Foraminifera
+        - Fish_larvae
+
+SAMPLING_EFFORT:
+  Total_Tows: 931
+  Total_Segments: 56300
+  Mean_Abundance_per_Segment: 147.49
+  Median_Abundance: 88
+  Vessels: 10+ ships (top: AA=31,835 samples)
+  Seasonal_Distribution: Austral summer-biased
+
+DATA_QUALITY:
+  Taxonomic_Resolution: Species-level (where possible)
+  QA_QC: Yes (SCAR EG-CPR standardization)
+  Known_Issues:
+    - Mixed_Taxonomic_Levels: |
+        Some taxa at species level, others at genus/family/life stage.
+        Complicates aggregation and comparison.
+    - Temporal_Gaps: Not continuous; depends on vessel availability
+    - Spatial_Bias: Higher sampling in Australian sector
+    - Environmental_Data_Coverage: Variable (vessel-dependent sensors)
+
+DATA_ACCESS:
+  Primary_URL: https://data.aad.gov.au/metadata/records/AADC-00099
+  Alternative_URLs:
+    - https://www.gbif.org/dataset/82ea2cf6-f762-11e1-a439-00145eb45e9a
+    - https://obis.org/dataset/d69a1913-4536-4e23-ae6b-911c6359cc61
+  Download_Method:
+    API: 
+      Package: blueant (R)
+      Example_Code: 0.Download_SO-CPR_data.R
+    Manual: Available via AADC portal (requires contact)

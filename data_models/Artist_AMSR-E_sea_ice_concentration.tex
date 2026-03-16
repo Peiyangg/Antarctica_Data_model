@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Artist AMSR-E sea ice concentration}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} ASI\_AMSR-E
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} ARTIST AMSR-E Sea Ice Concentration
+    \item \textbf{Provider:} Integrated Climate Data Center (ICDC), University of Hamburg / University of Bremen
+    \item \textbf{License:} Citation required + acknowledgement of ICDC
+    \item \textbf{Citation:} Spreen, G., Kaleschke, L., Heygster, G. (2008) Sea ice remote sensing using AMSR-E 89 GHz channels. \textit{J. Geophys. Res.}, 113, C02S03.
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+High-resolution sea ice concentration derived from the 89 GHz channels of the Advanced Microwave Scanning Radiometer for EOS (AMSR-E) using the ARTIST Sea Ice (ASI) algorithm. The 89 GHz channels offer considerably finer spatial resolution than the lower-frequency channels used by the NASA Team algorithm.
+
+\subsection{Algorithm}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Algorithm:} ARTIST Sea Ice (ASI) --- exploits the polarisation difference at 89 GHz
+    \item \textbf{Sensor:} AMSR-E aboard NASA Aqua satellite
+    \item \textbf{Key advantage:} 4$\times$ finer resolution (6.25 km) than standard 25 km products
+\end{itemize}
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} 19 June 2002
+    \item \textbf{End Date:} 2 October 2011 (AMSR-E antenna failure)
+    \item \textbf{Temporal Resolution:} Daily
+    \item \textbf{Update Frequency:} Static (instrument decommissioned)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Both polar regions
+    \item \textbf{Spatial Resolution:} 6.25 km
+    \item \textbf{Projection:} Polar Stereographic (true at 70\textdegree)
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} HDF5
+    \item \textbf{Variables:} Sea ice concentration (0--100\%)
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item 4$\times$ finer resolution than standard passive microwave products
+    \item Better resolves coastal polynyas and ice-edge features
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{89 GHz sensitivity:} More affected by atmospheric water vapour and cloud liquid water than lower frequencies
+    \item \textbf{Thin ice:} May overestimate concentration of thin ice near the ice edge
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Successor:} ARTIST AMSR2 NRT sea ice concentration (2012--present)
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{ftp://ftp-icdc.cen.uni-hamburg.de/asi_amsre_iceconc/}{ICDC FTP}
+    \item \textbf{Documentation:} \href{https://www.cen.uni-hamburg.de/en/icdc/data/cryosphere/seaiceconcentration-asi-amsre.html}{ICDC Product Page}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

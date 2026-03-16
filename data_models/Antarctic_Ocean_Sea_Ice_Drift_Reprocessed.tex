@@ -1,0 +1,85 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Antarctic Ocean Sea Ice Drift Reprocessed}
+\author{Copernicus Marine Service}
+\date{Documented: March 16, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} SEAICE\_ANT\_PHY\_L3\_MY\_011\_018
+    \item \textbf{Catalog:} Copernicus Marine Service (CMEMS)
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Antarctic Ocean Sea Ice Drift Reprocessed
+    \item \textbf{Provider:} EUMETSAT OSI SAF / MET Norway
+    \item \textbf{DOI:} \href{https://doi.org/10.48670/moi-00120}{10.48670/moi-00120}
+    \item \textbf{License:} Copernicus Marine Service licence
+    \item \textbf{Citation:} E.U. Copernicus Marine Service Information; SEAICE\_ANT\_PHY\_L3\_MY\_011\_018.
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+Reprocessed Antarctic sea ice displacement vectors derived from medium-resolution satellite sensors. Provides consistent multi-year ice motion fields for the Southern Ocean during winter months, when passive microwave data are available for cross-correlation tracking.
+
+\subsection{Method}
+Ice displacement estimated using the Continuous Maximum Cross-Correlation (CMCC) method applied to pairs of passive microwave brightness temperature images (SSMIS, AMSR2) separated by 48 hours. The reprocessed product applies consistent algorithms across the full record.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} 1 April 2003
+    \item \textbf{End Date:} 31 October 2024
+    \item \textbf{Temporal Resolution:} Daily (48-hour displacement vectors)
+    \item \textbf{Update Frequency:} Annual reprocessing
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Antarctic Ocean (40.25\textdegree S to 90\textdegree S)
+    \item \textbf{Spatial Resolution:} 62.5 $\times$ 62.5 km
+    \item \textbf{Projection:} Polar Stereographic
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} NetCDF
+    \item \textbf{Key Variables:} dX, dY (displacement components in km), status\_flag, quality\_flag
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item Consistent reprocessed record for trend analysis
+    \item Antarctic-specific product with optimized processing
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Winter only:} Limited data during Antarctic summer (melt season)
+    \item \textbf{Low resolution:} 62.5 km grid misses small-scale motion
+    \item \textbf{Coastal zones:} Land contamination near coastlines
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Global counterpart:} OSI SAF Global Low Resolution Sea Ice Drift (OSI-405-c)
+    \item \textbf{Near-real-time:} SEAICE\_GLO\_SEAICE\_L4\_NRT\_OBSERVATIONS\_011\_001
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Documentation:} \href{https://data.marine.copernicus.eu/product/SEAICE_ANT_PHY_L3_MY_011_018/description}{CMEMS Product Page}
+    \item \textbf{Download Method:} Copernicus Marine Toolbox
+\end{itemize}
+
+\end{document}

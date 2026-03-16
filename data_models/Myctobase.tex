@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Myctobase}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} Myctobase
+    \item \textbf{Version:} 1.2 (2022)
+    \item \textbf{BlueAnt Category:} BIOLOGICAL
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Myctobase --- A Circumpolar Database of Mesopelagic Fishes
+    \item \textbf{Provider:} SCAR Antarctic Biodiversity Portal (AntOBIS) / Australian Antarctic Division
+    \item \textbf{DOI:} \href{https://doi.org/10.5281/zenodo.6809070}{10.5281/zenodo.6809070}
+    \item \textbf{License:} CC-BY 4.0
+    \item \textbf{Citation:} Woods, B., Trebilco, R., Walters, A. et al. (2022) Myctobase, a circumpolar database of mesopelagic fishes for new insights into deep pelagic prey fields. \textit{Scientific Data}, 9, 404.
+    \item \textbf{Contact:} Briannyn Woods / Anton Van de Putte
+\end{itemize}
+
+\section{Description}
+
+\subsection{Summary}
+Myctobase is a circumpolar database that collates and standardises existing survey data of mesopelagic fishes (primarily family Myctophidae) from the Southern Ocean. The database provides baseline data for observing and modelling mesopelagic fishes, which are both key predators of zooplankton and important prey for higher predators.
+
+\subsection{Collection Method}
+Data collected via midwater trawl nets (e.g. Rectangular Midwater Trawl, pelagic trawls) deployed from research vessels during 72 Southern Ocean research cruises by 8 national Antarctic research programs. Sampling methods include:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Measurements:} Abundance, standard length (SL), wet weight (WW)
+    \item \textbf{Technology:} Trawl nets, ruler-based body length measurement, motion-compensated balance
+    \item \textbf{Organisms:} Actinopteri (ray-finned fishes), Cephalopoda
+\end{itemize}
+
+\subsection{Quality Control}
+\begin{itemize}[leftmargin=*]
+    \item Entries with ambiguous or incomplete records flagged with 0 in the \texttt{validation} column of event.csv
+    \item Missing data description in the \texttt{validationDescription} column
+    \item Taxonomic names verified against the World Register of Marine Species (WoRMS)
+    \item Standardisation of sampling metadata across different national programs
+\end{itemize}
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} 1991
+    \item \textbf{End Date:} 2019
+    \item \textbf{Span:} 37 years (across 72 cruises)
+    \item \textbf{Update Frequency:} Ongoing --- additional data contributions welcomed
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Southern Ocean, circumpolar, south of 45\textdegree S
+    \item \textbf{Key Sampling Areas:} Scotia Sea, South Georgia and Shag Rocks, Antarctic Peninsula, Lazarev Sea, Kerguelen Plateau, Kerguelen Islands, Heard Island, East Antarctica, Macquarie Island
+    \item \textbf{Coordinate System:} WGS84 (latitude/longitude)
+    \item \textbf{Depth Range:} Sea surface to $\sim$1000 m (mesopelagic zone)
+    \item \textbf{Spatial Resolution:} Point observations (individual net haul positions)
+\end{itemize}
+
+\section{Data Structure}
+
+\subsection{Format}
+Three comma-separated (CSV) files:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{event.csv} --- Sampling event metadata: date, time, position (lat/lon/depth), sampling protocol, net type, net mesh size, tow speed, volume filtered, haul type (routine/target/random)
+    \item \textbf{groupOccurrence.csv} --- Catch data (species-level abundance per haul), linked to events by event ID
+    \item \textbf{individualOccurrence.csv} --- Individual measurements (standard length, wet weight, maturity stage), linked by event ID and occurrence ID
+\end{itemize}
+
+\subsection{Supporting Files}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{meta.xlsx} --- Metadata definitions
+    \item \textbf{definitions.xlsx} --- Variable definitions and units
+    \item \textbf{Online-only\_Table1\_summaryinfo\_citations.xlsx} --- Cruise summary and data citations
+    \item \textbf{Online-only\_Table2\_methodinfo\_volumefiltered.xlsx} --- Sampling methodology details
+\end{itemize}
+
+\section{Sampling Effort and Data Volume}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Occurrence Records:} 17,491
+    \item \textbf{Abundance Records:} 11,190
+    \item \textbf{Net Hauls:} 4,780
+    \item \textbf{Research Cruises:} 72
+    \item \textbf{National Programs:} 8
+\end{itemize}
+
+\section{Data Quality}
+
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item First circumpolar standardised database for Southern Ocean mesopelagic fishes
+    \item Includes trait-based information (length, weight, maturity) alongside occurrence data
+    \item Detailed per-haul sampling metadata enables methodological comparisons
+    \item Available via GBIF, OBIS, and Zenodo for broad discoverability
+    \item Published in \textit{Scientific Data} with full data descriptor
+\end{itemize}
+
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Net avoidance:} Mesopelagic fish are notoriously difficult to sample; trawl-based abundance estimates are likely underestimates
+    \item \textbf{Spatial bias:} Sampling concentrated in a few well-studied regions (Scotia Sea, Kerguelen Plateau); large areas of the Southern Ocean remain unsampled
+    \item \textbf{Methodological heterogeneity:} Different net types, mesh sizes, and tow speeds across cruises complicate direct comparisons
+    \item \textbf{Temporal gaps:} Cruises not evenly distributed across the 37-year span
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Primary URL:} \href{https://zenodo.org/record/6809070}{Zenodo}
+    \item \textbf{Alternative URLs:}
+    \begin{itemize}
+        \item \href{https://doi.org/10.15468/u25dy5}{GBIF}
+        \item \href{https://obis.org/dataset/d8b738c8-6eda-4735-8136-53630eedab6a}{OBIS}
+        \item \href{https://ipt.biodiversity.aq/resource?r=myctobase}{Antarctic Biodiversity Portal (IPT)}
+    \end{itemize}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

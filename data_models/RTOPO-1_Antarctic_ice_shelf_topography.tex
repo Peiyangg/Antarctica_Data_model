@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ RTOPO-1 Antarctic ice shelf topography}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} RTOPO-1\textbackslash{}_Antarctic\textbackslash{}_ice\textbackslash{}_shelf\textbackslash{}_topography
+    \item \textbf{BlueAnt Category:} TOPOGRAPHY
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} RTOPO-1 Antarctic ice shelf topography
+    \item \textbf{License:} CC-BY
+    \item \textbf{Authentication:} N/A
+\end{itemize}
+
+\section{Description}
+Sub-ice shelf circulation and freezing/melting rates in ocean general circulation models depend critically on an accurate and consistent representation of cavity geometry. The goal of this work is to compile independent regional fields into a global data set. We use the S-2004 global 1-minute bathymetry as the backbone and add an improved version of the BEDMAP topography for an area that roughly coincides with the Antarctic continental shelf. Locations of the merging line have been carefully adjusted in order to get the best out of each data set. High-resolution gridded data for upper and lower ice surface topography and cavity geometry of the Amery, Fimbul, Filchner-Ronne, Larsen C and George VI Ice Shelves, and for Pine Island Glacier have been carefully merged into the ambient ice and ocean topographies. Multibeam survey data for bathymetry in the former Larsen B cavity and the southeastern Bellingshausen Sea have been obtained from the data centers of Alfred Wegener Institute (AWI), British Antarctic Survey (BAS) and Lamont-Doherty Earth Observatory (LDEO), gridded, and again carefully merged into the existing bathymetry map.
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{['http://store.pangaea.de/Publications/TimmermannR_et_al_2010/RTopo105b_data.nc', 'http://store.pangaea.de/Publications/TimmermannR_et_al_2010/RTopo105b_aux.nc', 'http://store.pangaea.de/Publications/TimmermannR_et_al_2010/RTopo105b_50S.nc', 'http://store.pangaea.de/Publications/TimmermannR_et_al_2010/RTopo105_coast.asc', 'http://store.pangaea.de/Publications/TimmermannR_et_al_2010/RTopo105_gl.asc', 'http://store.pangaea.de/Publications/TimmermannR_et_al_2010/RTopo105_bathy.jpg', 'http://store.pangaea.de/Publications/TimmermannR_et_al_2010/RTopo105_draft.jpg', 'http://store.pangaea.de/Publications/TimmermannR_et_al_2010/RTopo105_height.jpg', 'http://store.pangaea.de/Publications/TimmermannR_et_al_2010/RTopo105_famask.jpg']}{['http://store.pangaea.de/Publications/TimmermannR\textbackslash{}_et\textbackslash{}_al\textbackslash{}_201...}
+    \item \textbf{Documentation URL:} \href{http://epic.awi.de/30738/}{http://epic.awi.de/30738/...}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\section{Citation}
+Timmermann, Ralph; Le Brocq, Anne M; Deen, Tara J; Domack, Eugene W; Dutrieux, Pierre; Galton-Fenzi, Ben; Hellmer, Hartmut H; Humbert, Angelika; Jansen, Daniela; Jenkins, Adrian; Lambrecht, Astrid; Makinson, Keith; Niederjasper, Fred; Nitsche, Frank-Oliver; Nøst, Ole Anders; Smedsrud, Lars Henrik; Smith, Walter (2010): A consistent dataset of Antarctic ice sheet topography, cavity geometry, and global bathymetry. Earth System Science Data, 2(2), 261-273, doi:10.5194/essd-2-261-2010
+
+\section{Notes}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Postprocessing Required:} No
+    \item This is a metadata-only documentation. Download data via BlueAnt to inspect full structure.
+\end{itemize}
+
+\end{document}

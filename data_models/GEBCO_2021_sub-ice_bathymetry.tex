@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ GEBCO 2021 sub-ice bathymetry}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} GEBCO\textbackslash{}_2021\textbackslash{}_sub-ice\textbackslash{}_bathymetry
+    \item \textbf{BlueAnt Category:} TOPOGRAPHY
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} GEBCO 2021 sub-ice bathymetry
+    \item \textbf{License:} Must cite
+    \item \textbf{Authentication:} N/A
+\end{itemize}
+
+\section{Description}
+The GEBCO\textbackslash{}_2021 Grid is a global terrain model for ocean and land, providing elevation data, in meters, on a 15 arc-second interval grid. It includes a number of additonal data sets compared to the GEBCO\textbackslash{}_2020 Grid. The grid is accompanied by a Type Identifier (TID) Grid, giving information on the types of source data that the GEBCO\textbackslash{}_2021 Grid is based on. The primary GEBCO\textbackslash{}_2021 grid contains land and ice surface elevation information - as provided for previous GEBCO grid releases. In addition, for the 2021 release, we have made available a version with under-ice topography/bathymetry information for Greenland and Antarctica.
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{https://www.bodc.ac.uk/data/open_download/gebco/gebco_2021_sub_ice_topo/zip/}{https://www.bodc.ac.uk/data/open\textbackslash{}_download/gebco/gebco\textbackslash{}_2021\textbackslash{}_s...}
+    \item \textbf{Documentation URL:} \href{https://www.gebco.net/data_and_products/gridded_bathymetry_data/gebco_2021/}{https://www.gebco.net/data\textbackslash{}_and\textbackslash{}_products/gridded\textbackslash{}_bathymetry\textbackslash{}_d...}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\section{Citation}
+GEBCO Compilation Group (2021) GEBCO 2021 Grid. doi:10.5285/c6612cbe-50b3-0cff-e053-6c86abc09f8f
+
+\section{Notes}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Postprocessing Required:} No
+    \item This is a metadata-only documentation. Download data via BlueAnt to inspect full structure.
+\end{itemize}
+
+\end{document}

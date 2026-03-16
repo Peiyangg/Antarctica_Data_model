@@ -1,0 +1,75 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Artist AMSR2 near-real-time 3.125km sea ice concentration}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} ASI\_AMSR2\_3.125km
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} ARTIST AMSR2 Near-Real-Time Sea Ice Concentration (3.125 km)
+    \item \textbf{Provider:} Institute of Environmental Physics, University of Bremen
+    \item \textbf{License:} Citation required
+    \item \textbf{Citation:} Spreen, G., Kaleschke, L., Heygster, G. (2008) Sea ice remote sensing using AMSR-E 89 GHz channels. \textit{J. Geophys. Res.}, 113, C02S03.
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+Highest-resolution version of the ARTIST AMSR2 sea ice concentration product, oversampled to 3.125 km grid spacing from the 89 GHz channels. Provides full Antarctic coverage at near-real-time latency.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} 2012 (with AMSR2 launch)
+    \item \textbf{End Date:} Present (near-real-time)
+    \item \textbf{Temporal Resolution:} Daily
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Full Antarctic coverage
+    \item \textbf{Spatial Resolution:} 3.125 km (oversampled from $\sim$5 km effective footprint)
+    \item \textbf{Projection:} Polar Stereographic (true at 70\textdegree)
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} HDF5 / GeoTIFF
+    \item \textbf{Variables:} Sea ice concentration (0--100\%)
+    \item \textbf{Note:} Larger file sizes than 6.25 km product due to 4$\times$ more pixels
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Oversampled:} Grid resolution (3.125 km) exceeds sensor effective resolution ($\sim$5 km); adjacent pixels not fully independent
+    \item Same atmospheric sensitivity caveats as the 6.25 km product
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Standard resolution:} ARTIST AMSR2 NRT 6.25 km
+    \item \textbf{Supporting files:} ARTIST AMSR2 grids and landmasks
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{https://seaice.uni-bremen.de/data/amsr2/asi_daygrid_swath/s3125/}{University of Bremen}
+    \item \textbf{Documentation:} \href{https://seaice.uni-bremen.de/sea-ice-concentration/}{Bremen Sea Ice Product Page}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Sea ice lead climatologies}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} PANGAEA.917588
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Sea Ice Lead Climatologies
+    \item \textbf{Provider:} PANGAEA / University of Trier, Germany
+    \item \textbf{DOI:} \href{https://doi.org/10.1594/PANGAEA.917588}{10.1594/PANGAEA.917588}
+    \item \textbf{License:} CC-BY 4.0
+    \item \textbf{Citation:} Reiser, F., Willmes, S., Heinemann, G. (2020) Daily sea ice lead data for Arctic and Antarctic. PANGAEA.
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+Long-term climatological maps of relative sea ice lead frequencies derived from MODIS ice surface temperature (IST) data. Leads (linear fractures in sea ice) are identified as significant local surface temperature anomalies using a two-stage automated process: tile-based retrieval followed by cloud-artefact removal via fuzzy logic. First Antarctic lead climatology.
+
+\subsection{Method}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Input:} MODIS IST (MYD/MOD29 Collection 6)
+    \item \textbf{Detection:} Local surface temperature anomaly thresholding
+    \item \textbf{Cloud filtering:} Fuzzy-logic cloud artefact identification
+    \item \textbf{Output:} Daily lead maps combined into long-term frequency climatologies
+\end{itemize}
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Antarctic:} April--September 2003--2019
+    \item \textbf{Arctic:} November--April 2002/03--2018/19
+    \item \textbf{Note:} Winter months only (leads detected via thermal contrast)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Arctic and Antarctic
+    \item \textbf{Spatial Resolution:} MODIS IST resolution ($\sim$1 km)
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} Gridded (available from PANGAEA)
+    \item \textbf{Variables:} Relative lead frequency (0--1, proportion of days with lead detected)
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item First Antarctic sea ice lead climatology
+    \item Reveals lead features related to bathymetric structures (continental shelf break, ridges, troughs)
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Winter only:} Thermal contrast method only works during polar night/winter
+    \item \textbf{Cloud contamination:} Despite fuzzy-logic filtering, some cloud artefacts may persist
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{https://doi.pangaea.de/10.1594/PANGAEA.917588?format=html#download}{PANGAEA}
+    \item \textbf{Documentation:} \href{https://doi.pangaea.de/10.1594/PANGAEA.917588}{PANGAEA Product Page}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

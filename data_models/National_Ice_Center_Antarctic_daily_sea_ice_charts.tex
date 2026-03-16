@@ -1,0 +1,77 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ National Ice Center Antarctic daily sea ice charts}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} USNIC\_Antarctic\_daily
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} National Ice Center Antarctic Daily Sea Ice Charts
+    \item \textbf{Provider:} U.S. National Ice Center (USNIC)
+    \item \textbf{License:} Not specified (U.S. Government product)
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+Analyst-produced daily sea ice charts showing the Antarctic ice edge and Marginal Ice Zone (MIZ). Unlike automated satellite products, these charts integrate multiple data sources with expert interpretation, providing an operationally validated depiction of current ice conditions.
+
+\subsection{Method}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Inputs:} Multi-source --- near-real-time satellite data, derived satellite products, buoy data, weather observations
+    \item \textbf{Analysis:} Expert sea ice analyst interpretation
+    \item \textbf{Output:} Pack ice (8--10/10ths, shown in red) and MIZ (shown in yellow)
+\end{itemize}
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Temporal Resolution:} Daily
+    \item \textbf{Update Frequency:} Daily (operational product)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Antarctic (circumpolar)
+    \item \textbf{Format:} Vector (ice edge and MIZ boundaries)
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} Shapefile / image
+    \item \textbf{Variables:} Ice pack boundary, MIZ boundary
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item Expert-validated; integrates multiple data sources
+    \item Operationally relevant for navigational safety
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Subjective:} Analyst interpretation introduces variability between analysts
+    \item \textbf{Coarse classification:} Only pack ice vs. MIZ vs. open water (no continuous concentration)
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{https://usicecenter.gov/File/}{USNIC}
+    \item \textbf{Documentation:} \href{https://usicecenter.gov/Products/AntarcHome}{USNIC Antarctic Products}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

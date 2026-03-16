@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ SEAPODYM Zooplankton \textbackslash{}& Micronekton weekly potential and biomass distribution}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} SEAPODYM\_Zooplankton\_Micronekton\_weekly\_potential\_and\_biomass\_distribution
+    \item \textbf{BlueAnt Category:} BIOLOGICAL
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} SEAPODYM Zooplankton \& Micronekton Weekly Potential and Biomass Distribution
+    \item \textbf{Provider:} CLS Group (France) / MESOPP Project / Copernicus Marine Service
+    \item \textbf{License:} Requires citation; registration required at \url{http://www.mesopp.eu/data/registration/}
+    \item \textbf{Citation:} Lehodey, P., Conchon, A., Senina, I. et al. (2015) Optimization of a micronekton model with acoustic data. \textit{ICES Journal of Marine Science}, 72(5), 1399--1412.
+    \item \textbf{Contact:} MESOPP project / CLS Fisheries Division
+\end{itemize}
+
+\section{Description}
+
+\subsection{Summary}
+SEAPODYM-LMTL (Spatial Ecosystem And Population Dynamics Model --- Low and Mid-Trophic Levels) is an Eulerian ecosystem model that simulates the spatial and temporal dynamics of 1 zooplankton and 6 micronekton functional groups between the sea surface and $\sim$1000 m depth. The model provides 2D fields of biomass content, useful for investigating mechanisms driving movement and migration of oceanic predators, fish recruitment, and nutrient cycling.
+
+\subsection{Model Description}
+The model is driven by:
+\begin{itemize}[leftmargin=*]
+    \item Ocean temperature (3D)
+    \item Horizontal currents
+    \item Net primary production (from biogeochemical models or satellite-derived ocean colour)
+    \item Euphotic depth
+\end{itemize}
+
+\subsection{Functional Groups (7 total)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Zooplankton (1):} Meso-zooplankton, inhabiting the epipelagic layer
+    \item \textbf{Micronekton (6):} Defined by diel vertical migration (DVM) behaviour across three vertical layers:
+    \begin{itemize}
+        \item Epipelagic (resident, Layer 1)
+        \item Upper mesopelagic (resident, Layer 2)
+        \item Lower mesopelagic (resident, Layer 3)
+        \item Migrant upper mesopelagic (DVM between Layers 1--2)
+        \item Migrant lower mesopelagic (DVM between Layers 2--3)
+        \item Highly migrant lower mesopelagic (DVM between Layers 1--3)
+    \end{itemize}
+\end{itemize}
+
+\subsection{Vertical Structure}
+Three depth layers defined as multiples of the euphotic zone depth (maximum $\sim$1000 m):
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Layer 1:} Epipelagic (0 -- 1.5$\times$ euphotic depth)
+    \item \textbf{Layer 2:} Upper mesopelagic (1.5 -- 4.5$\times$ euphotic depth)
+    \item \textbf{Layer 3:} Lower mesopelagic (4.5$\times$ euphotic depth -- 1000 m)
+\end{itemize}
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} 1998
+    \item \textbf{End Date:} 2016
+    \item \textbf{Temporal Resolution:} Weekly
+    \item \textbf{Update Frequency:} Static (reanalysis product)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Global ocean (including Southern Ocean)
+    \item \textbf{Spatial Resolution:} 1/4\textdegree{} ($\sim$25 km)
+    \item \textbf{Coordinate System:} Regular latitude/longitude grid
+\end{itemize}
+
+\section{Data Structure}
+
+\subsection{Format}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} NetCDF
+    \item \textbf{Dimensions:} longitude, latitude, time (weekly steps)
+\end{itemize}
+
+\subsection{Variables}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Zooplankton biomass:} Expressed as grams of carbon per m\textsuperscript{2}
+    \item \textbf{Micronekton biomass (6 groups):} Expressed as wet weight per m\textsuperscript{2}
+    \item \textbf{Forcing fields (also included):}
+    \begin{itemize}
+        \item Net primary productivity
+        \item Euphotic zone depth
+        \item Average temperature per pelagic layer
+        \item Average horizontal currents per pelagic layer
+        \item Pelagic layer bottom depth
+    \end{itemize}
+\end{itemize}
+
+\section{Data Quality}
+
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item Provides the only global, dynamical estimates of mesopelagic and zooplankton biomass
+    \item Weekly temporal resolution captures seasonal and interannual variability
+    \item Functional group structure captures diel vertical migration dynamics
+    \item Validated against COPEPOD zooplankton database and literature micronekton biomass estimates
+    \item Used as explanatory variables for cetacean habitat models with improved performance over surface-only covariates
+\end{itemize}
+
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{No data assimilation:} Model outputs are not constrained by direct observations of micronekton
+    \item \textbf{Energy transfer uncertainty:} Key parameter (energy transfer efficiency from primary production to micronekton) is poorly constrained
+    \item \textbf{Sparse validation data:} Observational data on micronekton biomass remain scarce globally
+    \item \textbf{Carbon-to-wet-weight conversion:} Different conversion factors in the literature may lead to substantial differences in absolute biomass values
+    \item \textbf{High-latitude limitations:} Model domain may have reduced accuracy at high latitudes ($>$65\textdegree S) and in shelf seas
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Primary URL:} \href{http://www.mesopp.eu/data/catalogue/?wpsolr_fq[0]=model_str:SEAPODYM}{MESOPP Data Catalogue}
+    \item \textbf{Alternative URL:} \href{https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_BGC_001_033}{Copernicus Marine Service (GLOBAL\_MULTIYEAR\_BGC\_001\_033)}
+    \item \textbf{Documentation:} \href{http://www.mesopp.eu/catalogue/seapodym-zooplankton-micronekton-weekly-potential-and-biomass-distribution-2016/}{MESOPP product page}
+    \item \textbf{Authentication:} Registration required at \url{http://www.mesopp.eu/data/registration/}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

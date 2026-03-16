@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Circum-Antarctic landfast sea ice extent, 2000-2018 - version 2.2}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} AADC\_CircumAntarctic\_FastIce
+    \item \textbf{Version:} 2.2
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Circum-Antarctic Landfast Sea Ice Extent, 2000--2018
+    \item \textbf{Provider:} Australian Antarctic Data Centre (AADC)
+    \item \textbf{DOI:} \href{https://doi.org/10.26179/5d267d1ceb60c}{10.26179/5d267d1ceb60c}
+    \item \textbf{License:} CC-BY
+    \item \textbf{Citation:} Fraser, A.D. and Massom, R. (2020) Circum-Antarctic landfast sea ice extent, 2000--2018, Ver. 2.2. AADC.
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+Circum-Antarctic landfast sea ice extent derived from NASA MODIS imagery, extending the earlier East Antarctic product to full circumpolar coverage. Consists of 432 consecutive maps (24 per year $\times$ 18 years).
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} March 2000
+    \item \textbf{End Date:} February 2018
+    \item \textbf{Span:} 18 years (432 maps)
+    \item \textbf{Temporal Resolution:} $\sim$15-day intervals (24 maps per year)
+    \item \textbf{Update Frequency:} Static
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Circum-Antarctic (full coastline)
+    \item \textbf{Projection:} Polar Stereographic (true at 70\textdegree S, NSIDC-compatible)
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} NetCDF (CF-compatible)
+    \item \textbf{Variables:} Landfast ice extent (binary: fast ice / not fast ice)
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item First circum-Antarctic landfast ice time series
+    \item CF-compatible NetCDF format
+    \item 18-year record enables trend analysis
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Predecessor:} MODIS Composite Based Maps of East Antarctic Fast Ice Coverage
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Documentation:} \href{https://doi.org/10.26179/5d267d1ceb60c}{AADC Product Page}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

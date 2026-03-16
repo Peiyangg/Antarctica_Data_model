@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ NOAA OI SST V2 High Resolution}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} NOAA\textbackslash{}_OI\textbackslash{}_SST\textbackslash{}_V2\textbackslash{}_High\textbackslash{}_Resolution
+    \item \textbf{BlueAnt Category:} SST
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} NOAA OI SST V2 High Resolution
+    \item \textbf{License:} Please cite
+    \item \textbf{Authentication:} N/A
+\end{itemize}
+
+\section{Description}
+Monthly mean and long-term monthly mean SST data from Optimum Interpolation Sea Surface Temperature (OISST), 0.25-degree resolution, 1981 to present. Ice concentration data are also included, which are the ice concentration values input to the SST analysis. For daily SST see the 'NOAA OI 1/4 Degree Daily SST AVHRR' source
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{https://downloads.psl.noaa.gov/Datasets/noaa.oisst.v2.highres/}{https://downloads.psl.noaa.gov/Datasets/noaa.oisst.v2.highre...}
+    \item \textbf{Documentation URL:} \href{https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html}{https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres...}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\section{Citation}
+Huang B, Liu C, Banzon V, Freeman E, Graham G, Hankins B, Smith T, Zhang H-M (2021) Improvements of the Daily Optimum Interpolation Sea Surface Temperature (DOISST) Version 2.1. Journal of Climate 34:2923-2939. doi: 10.1175/JCLI-D-20-0166.1
+
+\section{Notes}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Postprocessing Required:} No
+    \item This is a metadata-only documentation. Download data via BlueAnt to inspect full structure.
+\end{itemize}
+
+\end{document}

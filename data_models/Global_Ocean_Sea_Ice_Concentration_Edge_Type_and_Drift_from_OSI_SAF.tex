@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Global Ocean Sea Ice Concentration Edge Type and Drift from OSI SAF}
+\author{Copernicus Marine Service}
+\date{Documented: March 16, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} SEAICE\_GLO\_SEAICE\_L4\_NRT\_OBSERVATIONS\_011\_001
+    \item \textbf{Catalog:} Copernicus Marine Service (CMEMS)
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Global Ocean -- Arctic and Antarctic -- Sea Ice Concentration, Edge, Type and Drift (OSI SAF)
+    \item \textbf{Provider:} EUMETSAT OSI SAF / CMEMS Sea Ice TAC
+    \item \textbf{License:} Copernicus Marine Service licence
+    \item \textbf{Citation:} E.U. Copernicus Marine Service Information; SEAICE\_GLO\_SEAICE\_L4\_NRT\_OBSERVATIONS\_011\_001.
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+Operational near-real-time global sea ice products from the EUMETSAT Ocean and Sea Ice Satellite Application Facility (OSI SAF), distributed via Copernicus Marine. Bundles five complementary products covering sea ice concentration, edge position, ice type classification, and drift vectors for both Arctic and Antarctic.
+
+\subsection{Component Products}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{OSI-401:} Sea ice concentration (passive microwave, 10 km)
+    \item \textbf{OSI-402:} Sea ice edge (binary ice/no-ice boundary)
+    \item \textbf{OSI-403:} Sea ice type (first-year vs multi-year)
+    \item \textbf{OSI-405:} Sea ice drift (low resolution, 62.5 km)
+    \item \textbf{OSI-408:} Sea ice surface temperature
+\end{itemize}
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Temporal Resolution:} Daily
+    \item \textbf{Update Frequency:} Near-real-time (daily)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Global (Arctic and Antarctic)
+    \item \textbf{Spatial Resolution:} 10--62.5 km (product dependent)
+    \item \textbf{Projection:} Polar Stereographic
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} NetCDF
+    \item \textbf{Variables:} ice\_conc, ice\_edge, ice\_type, dX/dY (drift), ice\_surface\_temperature
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item Operational product with proven reliability
+    \item Multiple complementary parameters in one product suite
+    \item Daily updates with near-real-time latency
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Melt season:} Ice type classification less reliable during summer
+    \item \textbf{Coastal contamination:} Land spillover in narrow channels and near coastlines
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Antarctic reprocessed drift:} SEAICE\_ANT\_PHY\_L3\_MY\_011\_018
+    \item \textbf{High-resolution Antarctic:} SEAICE\_ANT\_PHY\_AUTO\_L3\_NRT\_011\_012
+    \item \textbf{BlueAnt equivalent:} OSI SAF Global Low Resolution Sea Ice Drift (OSI-405-c)
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Documentation:} \href{https://data.marine.copernicus.eu/product/SEAICE_GLO_SEAICE_L4_NRT_OBSERVATIONS_011_001/description}{CMEMS Product Page}
+    \item \textbf{Download Method:} Copernicus Marine Toolbox
+\end{itemize}
+
+\end{document}

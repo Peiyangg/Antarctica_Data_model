@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ CERSAT SSM/I sea ice concentration}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} CERSAT\_SSM/I\_SIC
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} CERSAT SSM/I Sea Ice Concentration
+    \item \textbf{Provider:} CERSAT (Centre ERS d'Archivage et de Traitement), IFREMER, France
+    \item \textbf{License:} Unknown
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+Passive microwave sea ice concentration product from IFREMER's CERSAT at 12.5 km resolution --- finer than the standard 25 km NSIDC products. Uses SSM/I and SSMIS brightness temperature data with a modified Bootstrap algorithm.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} 3 December 1991
+    \item \textbf{End Date:} Present
+    \item \textbf{Temporal Resolution:} Daily
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Antarctic
+    \item \textbf{Spatial Resolution:} 12.5 km
+    \item \textbf{Projection:} Polar Stereographic
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} NetCDF
+    \item \textbf{Variables:} Sea ice concentration
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item 2$\times$ finer resolution (12.5 km) than standard 25 km NSIDC products
+    \item NetCDF format with CF-conventions
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item Standard passive microwave limitations apply (weather effects, land contamination)
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Supporting files:} CERSAT SSM/I grids
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{ftp://ftp.ifremer.fr/ifremer/cersat/products/gridded/psi-concentration/data/antarctic/daily/netcdf/}{IFREMER CERSAT FTP}
+    \item \textbf{Documentation:} \href{http://cersat.ifremer.fr/data/tools-and-services/quicklooks/sea-ice/ssm-i-sea-ice-concentration-maps}{CERSAT Product Page}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

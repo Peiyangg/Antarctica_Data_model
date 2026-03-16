@@ -1,0 +1,83 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ ATLAS/ICESat-2 L3B Daily and Monthly Gridded Sea Ice Freeboard, Version 5}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} ATL20\_V5
+    \item \textbf{Version:} 5
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} ATLAS/ICESat-2 L3B Daily and Monthly Gridded Sea Ice Freeboard, Version 5
+    \item \textbf{Provider:} NSIDC DAAC / NASA
+    \item \textbf{DOI:} \href{https://doi.org/10.5067/ATLAS/ATL20.005}{10.5067/ATLAS/ATL20.005}
+    \item \textbf{License:} Citation required
+    \item \textbf{Authentication:} NASA Earthdata login required
+    \item \textbf{Citation:} Petty, A.A. et al. (2025) ATLAS/ICESat-2 L3B Daily and Monthly Gridded Sea Ice Freeboard, V5. NSIDC DAAC.
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+ATL20 Version 5 provides daily and monthly gridded sea ice freeboard from ICESat-2, with updated processing algorithms and extended temporal coverage compared to Version 4. Freeboard is derived from along-track ATL10 measurements.
+\subsection{Changes from Version 4}
+Version 5 incorporates updated geophysical corrections and improved lead detection, extending the data record with reprocessed consistency.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} October 2018
+    \item \textbf{Temporal Resolution:} Daily and monthly composites
+    \item \textbf{Update Frequency:} Periodic reprocessing
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Arctic and Antarctic
+    \item \textbf{Spatial Resolution:} 25 km
+    \item \textbf{Projection:} SSM/I Polar Stereographic
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} HDF5
+    \item \textbf{Key Variables:} freeboard\_mean, freeboard\_stdev, freeboard\_count
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item Improved processing over Version 4
+    \item Consistent reprocessed record from ICESat-2 launch
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item Same sensor limitations as V4 (cloud, lead detection, polar night gaps)
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Along-track source:} ATL10 (ICESat-2 L3A Sea Ice Freeboard)
+    \item \textbf{Predecessor:} ATL20 Version 4
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source:} \href{https://cmr.earthdata.nasa.gov/virtual-directory/collections/C3825009052-NSIDC_CPRD/temporal}{NASA Earthdata}
+    \item \textbf{Documentation:} \href{https://nsidc.org/data/atl20/versions/5}{NSIDC ATL20 V5}
+    \item \textbf{Download Method:} BlueAnt R package (Earthdata credentials required)
+\end{itemize}
+
+\end{document}

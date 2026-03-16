@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Gridded Sea Level Heights and geostrophic currents - Antarctic Ocean}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} Gridded\textbackslash{}_Sea\textbackslash{}_Level\textbackslash{}_Heights\textbackslash{}_and\textbackslash{}_geostrophic\textbackslash{}_currents\textbackslash{}_-\textbackslash{}_Antarctic\textbackslash{}_Ocean
+    \item \textbf{BlueAnt Category:} ALTIMETRY
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Gridded Sea Level Heights and geostrophic currents - Antarctic Ocean
+    \item \textbf{License:} See https://www.aviso.altimetry.fr/fileadmin/documents/data/License\textbackslash{}_Aviso.pdf
+    \item \textbf{Authentication:} AVISO login required, see https://www.aviso.altimetry.fr/en/data/data-access/endatadata-accessregistration-form.html
+\end{itemize}
+
+\section{Description}
+Experimental Ssalto/Duacs gridded multimission altimeter products dedicated to Antarctic Ocean. This dataset is one of the experimental products which are available on the SSALTO/DUACS experimental products. Multimission sea level heights computed with respect to a twenty-year mean and associated geostrophic current anomalies. The formal error is also included.
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{ftp://ftp-access.aviso.altimetry.fr/duacs-experimental/dt-phy-grids/altimetry_antarctic/}{ftp://ftp-access.aviso.altimetry.fr/duacs-experimental/dt-ph...}
+    \item \textbf{Documentation URL:} \href{https://www.aviso.altimetry.fr/en/data/products/sea-surface-height-products/regional/antarctic-sea-level-heights.html}{https://www.aviso.altimetry.fr/en/data/products/sea-surface-...}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\section{Citation}
+Auger M, Prandi P, Sallພ JB (2022) Southern Ocean sea level anomaly in the sea ice-covered sector from multimission satellite observations. Sci Data 9:70. 10.1038/s41597-022-01166-z
+and
+Auger M, Prandi P (2019) Sea Level Anomaly from a Multi-Altimeter Combination in the Ice-Covered Southern Ocean. OSTST 2019
+
+\section{Notes}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Postprocessing Required:} No
+    \item This is a metadata-only documentation. Download data via BlueAnt to inspect full structure.
+\end{itemize}
+
+\end{document}

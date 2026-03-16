@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ SCAR RAATD model outputs}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} SCAR\_RAATD\_model\_outputs
+    \item \textbf{Version:} 1 (2020)
+    \item \textbf{BlueAnt Category:} BIOLOGICAL
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} SCAR RAATD Model Outputs
+    \item \textbf{Provider:} Australian Antarctic Data Centre (AADC) / SCAR EG-BAMM and EG-ABI
+    \item \textbf{DOI:} \href{https://doi.org/10.1038/s41586-020-2126-y}{10.1038/s41586-020-2126-y}
+    \item \textbf{License:} CC-BY 4.0
+    \item \textbf{Citation:} Hindell, M.A., Reisinger, R.R., Ropert-Coudert, Y. et al. (2020) Tracking of marine predators to protect Southern Ocean ecosystems. \textit{Nature}, 580, 87--92.
+    \item \textbf{Contact:} SCAR EG-BAMM / Australian Antarctic Data Centre
+\end{itemize}
+
+\section{Description}
+
+\subsection{Summary}
+Habitat selectivity model outputs derived from the RAATD tracking dataset (12 seabird species and 5 marine mammal species, 1991--2016). The modelling identifies environmental characteristics important to each species and produces circum-Antarctic predictions of important geographic space. Individual species maps are combined to identify Areas of Ecological Significance (AES) --- regions important to the full suite of predator species.
+
+\subsection{Modelling Approach}
+\begin{itemize}[leftmargin=*]
+    \item Habitat selectivity modelling applied to SSM-filtered tracking data
+    \item Environmental covariates used to predict species-specific habitat importance
+    \item Colony-based predictions account for incomplete tracking coverage (i.e. colonies from which no animals were tracked)
+    \item Integration: single-species maps combined into multi-species maps (weighted by colony size, and unweighted)
+    \item Models fitted using generalised additive models (GAMs) and boosted regression trees
+\end{itemize}
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Input Data Period:} 1991--2016
+    \item \textbf{Model Outputs:} Time-integrated (single representative map per species, not time-varying)
+    \item \textbf{Update Frequency:} Static
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Southern Ocean, circumpolar, south of 45\textdegree S
+    \item \textbf{Spatial Resolution:} Gridded raster ($\sim$25 km)
+    \item \textbf{Coordinate System:} South Polar Stereographic
+\end{itemize}
+
+\section{Data Structure}
+
+\subsection{Format}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} GeoTIFF rasters
+    \item \textbf{Single-species maps:} 17 rasters (one per species), representing predicted habitat importance
+    \item \textbf{Integrated maps:} Multi-species composite maps:
+    \begin{itemize}
+        \item Colony-size weighted integration (accounts for population sizes)
+        \item Unweighted integration (equal weight per species)
+    \end{itemize}
+\end{itemize}
+
+\subsection{Species Coverage (17 species)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Penguins (5):} Ad\'elie, emperor, king, macaroni, royal
+    \item \textbf{Petrels (2):} Antarctic petrel, white-chinned petrel
+    \item \textbf{Albatrosses (5):} Black-browed, grey-headed, light-mantled, sooty, wandering
+    \item \textbf{Marine Mammals (5):} Humpback whale, Antarctic fur seal, southern elephant seal, crabeater seal, Weddell seal
+\end{itemize}
+
+\subsection{Raster Values}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Single-species:} Predicted habitat importance (continuous, 0--1 scale)
+    \item \textbf{Integrated:} Combined ecological significance score across species
+\end{itemize}
+
+\section{Sampling Effort and Data Volume}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Input Tracking Data:} 4,060 individuals, $>$2.9 million locations
+    \item \textbf{Output Files:} 17 single-species rasters + 2 integrated rasters
+\end{itemize}
+
+\section{Data Quality}
+
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item Published in \textit{Nature} with extensive peer review
+    \item Accounts for incomplete tracking coverage via colony-based predictions
+    \item Provides both per-species and integrated multi-species assessments
+    \item Directly applicable to Marine Protected Area (MPA) planning for CCAMLR
+\end{itemize}
+
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Temporal stationarity:} Model assumes habitat preferences are constant over the 25-year input period
+    \item \textbf{Uneven input data:} Species with fewer tracks contribute more uncertain maps
+    \item \textbf{Environmental data resolution:} Covariate resolution limits fine-scale habitat predictions
+    \item \textbf{Benthic/ice species:} Weddell and crabeater seals have distinct ice-associated ecology that may be less well captured
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Input tracking data (filtered):} SSM-processed positions (see SCAR\_RAATD\_data\_filtered)
+    \item \textbf{Input tracking data (standardised):} Raw positions (see SCAR\_RAATD\_data\_standardised)
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Primary URL:} \href{https://data.aad.gov.au/metadata/records/SCAR_EGBAMM_RAATD_2018}{AADC Portal}
+    \item \textbf{Documentation URL:} \href{https://doi.org/10.1038/s41586-020-2126-y}{Hindell et al. (2020) \textit{Nature}}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

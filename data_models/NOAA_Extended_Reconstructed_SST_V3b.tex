@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ NOAA Extended Reconstructed SST V3b}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} NOAA\textbackslash{}_Extended\textbackslash{}_Reconstructed\textbackslash{}_SST\textbackslash{}_V3b
+    \item \textbf{BlueAnt Category:} SST
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} NOAA Extended Reconstructed SST V3b
+    \item \textbf{License:} Please cite
+    \item \textbf{Authentication:} N/A
+\end{itemize}
+
+\section{Description}
+A global monthly SST analysis from 1854 to the present derived from ICOADS data with missing data filled in by statistical methods
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{ftp://ftp.cdc.noaa.gov/Datasets/noaa.ersst/}{ftp://ftp.cdc.noaa.gov/Datasets/noaa.ersst/...}
+    \item \textbf{Documentation URL:} \href{http://www.esrl.noaa.gov/psd/data/gridded/data.noaa.ersst.html}{http://www.esrl.noaa.gov/psd/data/gridded/data.noaa.ersst.ht...}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\section{Citation}
+NOAA\textbackslash{}_ERSST\textbackslash{}_V3 data provided by the NOAA/OAR/ESRL PSD, Boulder, Colorado, USA, from their web site at http://www.esrl.noaa.gov/psd/
+
+\section{Notes}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Postprocessing Required:} No
+    \item This is a metadata-only documentation. Download data via BlueAnt to inspect full structure.
+\end{itemize}
+
+\end{document}

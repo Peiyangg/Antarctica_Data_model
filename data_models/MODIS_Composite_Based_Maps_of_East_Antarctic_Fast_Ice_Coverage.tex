@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ MODIS Composite Based Maps of East Antarctic Fast Ice Coverage}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} AADC\_MODIS\_FastIce
+    \item \textbf{Version:} 1.2
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} MODIS Composite Based Maps of East Antarctic Fast Ice Coverage
+    \item \textbf{Provider:} Australian Antarctic Data Centre (AADC)
+    \item \textbf{DOI:} \href{https://doi.org/10.4225/15/5667AC726B224}{10.4225/15/5667AC726B224}
+    \item \textbf{License:} CC-BY
+    \item \textbf{Citation:} Fraser, A.D., Massom, R.A., Michael, K.J. et al. (2012) East Antarctic landfast sea ice distribution and variability, 2000-08. \textit{J. Climate}, 25(4), 1137--1156.
+    \item \textbf{Contact:} Alex Fraser (adfraser@utas.edu.au)
+\end{itemize}
+
+\section{Description}
+Maps of East Antarctic landfast sea-ice extent, generated from approx. 250,000 1 km visible/thermal infrared cloud-free MODIS composite imagery (augmented with AMSR-E 6.25-km sea-ice concentration composite imagery when required).
+
+Because of imperfections in the MODIS composite images (typically caused by inaccurate cloud masking, persistent cloud in a given region, and/or a highly dynamic fast-ice edge), automation of the fast-ice extent retrieval process was not possible. Each image was thus classified manually. A study of errors/biases of this process revealed that most images were able to be classified with a 2-sigma accuracy of +/- \textbackslash{}textasciitilde{}3\textbackslash{}%. More details are provided in Fraser et al., (2010).
+
+*Version 1.2 with extra QC around the Mawson coast and Lutzow-Holm Bay
+
+The directory named "pngs" contains browsable maps of fast-ice extent, in the form of Portable Network Graphics (PNG) images. Each of the 159 consecutive images (20-day intervals from Day Of Year (DOY) 61-80, 2000 to DOY 341-366, 2008) contains a map of fast-ice extent along the East Antarctic coast, generated from MODIS and AMSR-E imagery. The colour scale is as follows:
+
+Dark blue: 		Fast ice, as classified from a single 20-day MODIS composite image
+Red: 			Fast ice, as classified using the previous or next 20-day MODIS composite images
+Yellow: 		Fast ice, as classified using a single 20-day AMSR-E composite image
+White: 			Antarctic continent (including ice shelves), as defined using the Mosaic of Antarctica product.
+Light blue: 	Southern ocean/pack ice/icebergs
+
+
+These maps are also provided as unformatted binary fast ice images, in the directory named "imgs". These .img files are all flat binary images of dimension 4300 * 425 pixels. The data type is 8-bit byte. Within the .img files, the value for each pixel indicates its cover:
+0: Southern Ocean, pack ice or icebergs, corresponding to light blue in the PNG files.
+1: Antarctic continent (including ice shelves), as defined using the Mosaic of Antarctica product, corresponding to white in the PNG files.
+2: Fast ice, as classified from a single 20-day MODIS composite image, corresponding to dark blue in the PNG files
+3: Fast ice, as classified using a single 20-day AMSR-E composite image, corresponding to yellow in the PNG files
+4: Fast ice, as classified using the previous or next 20-day MODIS composite images, corresponding to red in the PNG files
+
+To assist in georeferencing these data, files containing information on the latitude and longitude of each pixel are provided in the directory named "geo". These files are summarised as follows:
+
+lats.img:		File containing the latitude of the centre of each pixel. File format is unformatted 32-bit floating point, 4300 * 425 pixels.
+lons.img:		File containing the longitude of the centre of each pixel. File format is unformatted 32-bit floating point, 4300 * 425 pixels.
+
+The .gpd Grid Point Descriptor file used to build the projection is also included. It contains parameters which you can use for matching your projection.
+
+To refer to the time series, climatology, or maps of average persistence, please reference this paper:
+Fraser, A. D., R. A. Massom, K. J. Michael, B. K. Galton-Fenzi, and J. L. Lieser, East Antarctic landfast sea ice distribution and variability, 2000-08, Journal of Climate 25, 4, pp. 1137-1156, 2012
+
+In addition, please cite the following reference when describing the process of generating these maps:
+Fraser, A. D., R. A. Massom, and K. J. Michael, Generation of high-resolution East
+Antarctic landfast sea-ice maps from cloud-free MODIS satellite composite imagery, Elsevier Remote Sensing of Environment, 114 (12), 2888-2896, doi:10.1016/j.rse.2010.07.006, 2010.
+
+To reference the techniques for generating the MODIS composite images, please use the following reference:
+Fraser, A. D., R. A. Massom, and K. J. Michael, A method for compositing polar MODIS satellite images to remove cloud cover for landfast sea-ice detection, IEEE Transactions on Geoscience and Remote Sensing, 47 (9), pp. 3272-3282, doi:10.1109/TGRS.2009.2019726, 2009.
+
+Please contact Alex Fraser (adfraser@utas.edu.au) for further information.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} DOY 61--80, 2000
+    \item \textbf{End Date:} DOY 341--366, 2008
+    \item \textbf{Temporal Resolution:} 20-day composites (159 consecutive images)
+    \item \textbf{Update Frequency:} Static
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} East Antarctic coast
+    \item \textbf{Spatial Resolution:} $\sim$1 km (MODIS-based), augmented with AMSR-E 6.25 km composites
+    \item \textbf{Grid Size:} 4300 $\times$ 425 pixels
+    \item \textbf{Georeferencing:} Separate lats.img/lons.img files (32-bit float)
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{PNG maps:} Browsable fast-ice extent maps (dark blue = MODIS-classified, red = adjacent composite, yellow = AMSR-E classified, white = continent, light blue = ocean/pack ice)
+    \item \textbf{Binary images (.img):} Flat binary, 8-bit byte, 4300$\times$425 pixels (values 0--4)
+    \item \textbf{Georeferencing:} lats.img, lons.img (32-bit float), plus .gpd projection file
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item High resolution ($\sim$1 km) landfast ice mapping
+    \item Manually classified for accuracy ($\pm$3\% at 2-sigma)
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Manual classification:} Not automated; labour-intensive
+    \item \textbf{Cloud limitation:} Persistent cloud can affect composite quality
+    \item \textbf{East Antarctica only:} Does not cover West Antarctica or Antarctic Peninsula
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Circum-Antarctic extension:} Circum-Antarctic landfast sea ice extent 2000--2018 v2.2
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Documentation:} \href{https://doi.org/10.4225/15/5667AC726B224}{AADC Product Page}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

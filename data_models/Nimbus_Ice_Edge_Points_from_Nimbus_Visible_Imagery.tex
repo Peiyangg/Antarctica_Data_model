@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Nimbus Ice Edge Points from Nimbus Visible Imagery}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} NmIcEdg2
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Nimbus Ice Edge Points from Nimbus Visible Imagery
+    \item \textbf{Provider:} NASA NSIDC DAAC
+    \item \textbf{DOI:} \href{https://doi.org/10.5067/NIMBUS/NmIcEdg2}{10.5067/NIMBUS/NmIcEdg2}
+    \item \textbf{License:} Citation required
+    \item \textbf{Citation:} Gallaher, D. and Campbell, G. (2014) Nimbus Ice Edge Points from Nimbus Visible Imagery L2, CSV. NSIDC DAAC.
+    \item \textbf{Authentication:} Requires NASA Earthdata login + NSIDC\_DATAPOOL\_OPS authorisation
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+Historical ice edge positions from the 1960s, digitised from recovered visible imagery of the Nimbus satellite series. Extends the sea ice observational record back before the passive microwave era (pre-1978), providing valuable context for long-term variability studies.
+
+\subsection{Satellites}
+\begin{itemize}[leftmargin=*]
+    \item Nimbus 1 (1964), Nimbus 2 (1966), Nimbus 3 (1969)
+\end{itemize}
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dates:} Discrete snapshots in 1964, 1966, 1969
+    \item \textbf{Update Frequency:} Static (historical recovery)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Arctic and Antarctic ice edges
+    \item \textbf{Format:} Point locations (latitude/longitude pairs along ice edge)
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} CSV (Level 2)
+    \item \textbf{Variables:} Latitude, longitude of ice edge points
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Sparse temporal sampling:} Only a few dates available per year
+    \item \textbf{Visible imagery only:} Cloud cover limits retrievals; no coverage during polar night
+    \item \textbf{Manual digitisation:} Ice edge positions hand-digitised from recovered film
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Documentation:} \href{http://nsidc.org/data/nmicedg2/}{NSIDC Product Page}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

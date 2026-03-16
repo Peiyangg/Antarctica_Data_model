@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ NOAA/NSIDC Climate Data Record of Passive Microwave Sea Ice Concentration, Version 4}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} G02202\_V4
+    \item \textbf{Version:} 4
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} NOAA/NSIDC Climate Data Record of Passive Microwave Sea Ice Concentration, Version 4
+    \item \textbf{Provider:} NOAA / NSIDC
+    \item \textbf{DOI:} \href{https://doi.org/10.7265/efmz-2t65}{10.7265/efmz-2t65}
+    \item \textbf{License:} Citation required
+    \item \textbf{Citation:} Meier, W.N. et al. (2021) NOAA/NSIDC Climate Data Record of Passive Microwave Sea Ice Concentration, Version 4. NSIDC.
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+The official NOAA Climate Data Record (CDR) for sea ice concentration, combining estimates from two established algorithms via a rule-based approach. Designed for climate monitoring and trend analysis with emphasis on long-term consistency.
+
+\subsection{Algorithm}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Approach:} Rule-based combination of NASA Team (NT; Cavalieri et al. 1984) and NASA Bootstrap (BT; Comiso 1986) algorithm outputs
+    \item \textbf{Rationale:} Merging reduces individual algorithm biases; BT provides better open-ocean performance, NT better near coasts
+\end{itemize}
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} 25 October 1978
+    \item \textbf{End Date:} Most recent reprocessing
+    \item \textbf{Temporal Resolution:} Daily and monthly
+    \item \textbf{Update Frequency:} Periodic reprocessing (every 3--6 months)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Both polar regions
+    \item \textbf{Spatial Resolution:} 25 km $\times$ 25 km
+    \item \textbf{Projection:} NSIDC Polar Stereographic
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} NetCDF (CF-compliant)
+    \item \textbf{Variables:} CDR sea ice concentration, NT concentration, BT concentration, QC flags, melt\_onset\_day
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item Official NOAA CDR --- meets climate record standards for consistency and documentation
+    \item Merging two algorithms reduces systematic biases
+    \item Includes individual NT and BT fields for algorithm comparison
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item Same general passive microwave limitations (weather, melt, land spillover)
+    \item \textbf{Temporal lag:} Updated every 3--6 months; not suitable for operational use (see NRT CDR)
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Near-real-time version:} NRT NOAA/NSIDC CDR V2 (G10016)
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{https://noaadata.apps.nsidc.org/NOAA/G02202_V4/south/daily/}{NOAA@NSIDC (daily)} and \href{https://noaadata.apps.nsidc.org/NOAA/G02202_V4/south/monthly/}{monthly}
+    \item \textbf{Documentation:} \href{https://nsidc.org/data/g02202/versions/4}{NSIDC Product Page}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

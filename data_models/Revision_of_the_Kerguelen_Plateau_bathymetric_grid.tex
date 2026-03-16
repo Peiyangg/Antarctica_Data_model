@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Revision of the Kerguelen Plateau bathymetric grid}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} Revision\textbackslash{}_of\textbackslash{}_the\textbackslash{}_Kerguelen\textbackslash{}_Plateau\textbackslash{}_bathymetric\textbackslash{}_grid
+    \item \textbf{BlueAnt Category:} TOPOGRAPHY
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Revision of the Kerguelen Plateau bathymetric grid
+    \item \textbf{License:} CC-BY with additional restrictions. See the "additional metadata" link at http://pid.geoscience.gov.au/dataset/ga/71552
+    \item \textbf{Authentication:} N/A
+\end{itemize}
+
+\section{Description}
+The existing regional bathymetric grid of the Kerguelen Plateau, south-west Indian Ocean, was updated using new singlebeam echosounder data from commercial fishing and research voyages, and some new multibeam swath bathymetry data. Source bathymetry data varies from International Hydrographic Organisation (IHO) S44 Order 1a to 2. The source data were subjected to area-based editing to remove data spikes, then combined with the previous Sexton (2005) grid to produce a new grid with a resolution of 0.001-arcdegree. Satellite-derived datasets were used to provide island topography and to fill in areas of no data. The new grid improves the resolution of morphological features observed in earlier grids, including submarine volcanic hills on the top of the Kerguelen Plateau and a complex of submarine channels draining the southern flank of the bank on which Heard Island sits
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{['https://d28rz98at9flks.cloudfront.net/71552/kerg100_28mar.zip', 'https://d28rz98at9flks.cloudfront.net/71552/Data_sources_kerg_dem.xlsx', 'https://d28rz98at9flks.cloudfront.net/71552/coverage.zip', 'https://d28rz98at9flks.cloudfront.net/71552/Metadata_kerg_dem_V2.pdf']}{['https://d28rz98at9flks.cloudfront.net/71552/kerg100\textbackslash{}_28mar....}
+    \item \textbf{Documentation URL:} \href{http://pid.geoscience.gov.au/dataset/ga/71552}{http://pid.geoscience.gov.au/dataset/ga/71552...}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\section{Citation}
+Beaman RJ (2019) Revision of the Kerguelen Plateau bathymetric grid. Geoscience Australia, Canberra. http://pid.geoscience.gov.au/dataset/ga/71552
+
+\section{Notes}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Postprocessing Required:} No
+    \item This is a metadata-only documentation. Download data via BlueAnt to inspect full structure.
+\end{itemize}
+
+\end{document}

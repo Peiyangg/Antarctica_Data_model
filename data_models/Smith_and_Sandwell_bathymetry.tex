@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Smith and Sandwell bathymetry}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} Smith\textbackslash{}_and\textbackslash{}_Sandwell\textbackslash{}_bathymetry
+    \item \textbf{BlueAnt Category:} TOPOGRAPHY
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Smith and Sandwell bathymetry
+    \item \textbf{License:} See https://topex.ucsd.edu/pub/global\textbackslash{}_topo\textbackslash{}_1min/README\textbackslash{}_PERMISSIONS.txt
+    \item \textbf{Authentication:} N/A
+\end{itemize}
+
+\section{Description}
+Global seafloor topography from satellite altimetry and ship depth soundings
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{https://topex.ucsd.edu/pub/global_topo_1min/}{https://topex.ucsd.edu/pub/global\textbackslash{}_topo\textbackslash{}_1min/...}
+    \item \textbf{Documentation URL:} \href{https://topex.ucsd.edu/marine_topo/}{https://topex.ucsd.edu/marine\textbackslash{}_topo/...}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\section{Citation}
+Smith, W. H. F., and D. T. Sandwell, Global seafloor topography from satellite altimetry and ship depth soundings, Science, v. 277, p. 1957-1962, 26 Sept., 1997
+
+\section{Notes}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Postprocessing Required:} No
+    \item This is a metadata-only documentation. Download data via BlueAnt to inspect full structure.
+\end{itemize}
+
+\end{document}

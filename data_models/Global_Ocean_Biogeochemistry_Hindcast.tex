@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Global Ocean Biogeochemistry Hindcast}
+\author{Copernicus Marine Service}
+\date{Documented: March 16, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} GLOBAL\_MULTIYEAR\_BGC\_001\_029
+    \item \textbf{Catalog:} Copernicus Marine Service (CMEMS)
+    \item \textbf{BlueAnt Category:} OCEAN\_COLOR
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Global Ocean Biogeochemistry Hindcast
+    \item \textbf{Provider:} Mercator Ocean International
+    \item \textbf{DOI:} \href{https://doi.org/10.48670/moi-00019}{10.48670/moi-00019}
+    \item \textbf{License:} Copernicus Marine Service licence
+    \item \textbf{Citation:} E.U. Copernicus Marine Service Information; GLOBAL\_MULTIYEAR\_BGC\_001\_029.
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+Global ocean biogeochemistry multi-year product providing 3D fields of key biogeochemical variables including nutrients (nitrate, phosphate, silicate, iron), dissolved oxygen, pH, chlorophyll-a, phytoplankton biomass, net primary production, and carbon cycle variables. Fills the gap left by satellite ocean colour products which only observe surface chlorophyll.
+
+\subsection{Method}
+Based on the PISCES (Pelagic Interactions Scheme for Carbon and Ecosystem Studies) biogeochemical model coupled to the NEMO ocean model at 1/4\textdegree{} resolution. The physical ocean fields are provided by the GLORYS12 reanalysis. Satellite chlorophyll-a observations are assimilated to constrain surface productivity.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} 1 January 1993
+    \item \textbf{End Date:} Near-present
+    \item \textbf{Temporal Resolution:} Daily and monthly means
+    \item \textbf{Update Frequency:} Annual reprocessing
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Global ocean
+    \item \textbf{Spatial Resolution:} 1/4\textdegree{} ($\sim$25 km)
+    \item \textbf{Vertical Levels:} 75 levels (surface to bottom)
+    \item \textbf{Projection:} Regular latitude-longitude grid
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} NetCDF
+    \item \textbf{Key Variables:} chl (chlorophyll-a), no3 (nitrate), po4 (phosphate), si (silicate), fe (dissolved iron), o2 (dissolved oxygen), ph, nppv (net primary production), phyc (phytoplankton carbon), spco2 (surface pCO2)
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item Full 3D biogeochemistry (not just surface like satellite products)
+    \item Multi-decadal consistent record for trend analysis
+    \item Iron cycle included (critical for Southern Ocean productivity)
+    \item Constrained by satellite chlorophyll-a assimilation
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Southern Ocean biases:} Iron limitation parameterization uncertain in high-nutrient low-chlorophyll regions
+    \item \textbf{Under-ice production:} Sub-ice phytoplankton blooms not well represented
+    \item \textbf{Coarser than physics:} 1/4\textdegree{} vs 1/12\textdegree{} for GLORYS12 physics
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Physical ocean driver:} GLORYS12 (GLOBAL\_MULTIYEAR\_PHY\_001\_030)
+    \item \textbf{Satellite chlorophyll:} MODIS Aqua, VIIRS, SeaWiFS (in Ocean Color category)
+    \item \textbf{Forecast counterpart:} GLOBAL\_ANALYSISFORECAST\_BGC\_001\_028
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Documentation:} \href{https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_BGC_001_029/description}{CMEMS Product Page}
+    \item \textbf{Download Method:} Copernicus Marine Toolbox (copernicusmarine Python API)
+\end{itemize}
+
+\end{document}

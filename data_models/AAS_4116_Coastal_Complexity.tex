@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ AAS\textbackslash{}_4116\textbackslash{}_Coastal\textbackslash{}_Complexity}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} AAS\textbackslash{}_4116\textbackslash{}_Coastal\textbackslash{}_Complexity
+    \item \textbf{BlueAnt Category:} TOPOGRAPHY
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} AAS\textbackslash{}_4116\textbackslash{}_Coastal\textbackslash{}_Complexity
+    \item \textbf{License:} CC-BY
+    \item \textbf{Authentication:} N/A
+\end{itemize}
+
+\section{Description}
+The Antarctic outer coastal margin (i.e., the coastline itself, or the terminus/front of ice shelves, whichever is adjacent to the ocean) is the key interface between the marine and terrestrial environments. Its physical configuration (including both length scale of variation and orientation/aspect) has direct bearing on several closely associated cryospheric, biological, oceanographical and ecological processes, yet no study has quantified the coastal complexity or orientation of Antarctica’s coastal margin. This first-of-a-kind characterisation of Antarctic coastal complexity aims to address this knowledge gap. We quantify and investigate the physical configuration and complexity of Antarctica’s circumpolar outer coastal margin using a novel, technique based on \textbackslash{}textasciitilde{}40,000 random points selected along a vector coastline derived from the MODIS Mosaic of Antarctica dataset. At each point, a complexity metric is calculated at length scales from 1 to 256 km, giving a multiscale estimate of the magnitude and direction of undulation or complexity at each point location along the entire coastline.
+    
+General description of the data
+--------------------------------------------
+A shapefile of \textbackslash{}textasciitilde{}40,000 random points selected along a vector coastline derived from the MODIS Mosaic of Antarctica dataset. At each point coastal complexity is calculated including magnitude and orientation at multiple scales and features such as bays and peninsulas identified. The structure of the dataset is as follows:
+
+Fields                                      Definitions
+--------------------------------------------------------
+STATION………………………Station number
+EASTING………………………Easting Polar Stereographic
+NORTHING……………………Northing Polar Stereographic
+X\textbackslash{}_COORD…………………….X geographic coordinate 
+Y\textbackslash{}_COORD…………………….Y geographic coordinate
+COAST\textbackslash{}_EDGE……………….Type of coast ‘Ice shelf/Ground’
+*FEAT\textbackslash{}_01KM – 256KM……...Described feature ‘Bay/Peninsula’
+*AMT\textbackslash{}_01KM – 256KM……….Measure of complexity, Angled Measurement Technique 0-180 degrees
+*MAG\textbackslash{}_01KM – 256KM………Measure of complexity - Magnitude on dimensionless scale 0-100 
+*ANG\textbackslash{}_01KM – 256KM………Angle (absolute angle of station points from reference 0, 0) 
+*ANGR\textbackslash{}_01KM – 256KM….…Angle of ‘Magnitude’ (relative to coastline - directly offshore being 0/360°)
+
+*Repeated for length scales 1, 2, 4, 8, 16, 32, 64, 128 and 256 kms at each point
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{None}{None...}
+    \item \textbf{Documentation URL:} \href{https://doi.org/10.26179/5d1af0ba45c03}{https://doi.org/10.26179/5d1af0ba45c03...}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\section{Citation}
+Porter-Smith, R., McKinlay, J., Fraser, A.D. and Massom, R. (2019) Coastal complexity of the Antarctic continent, Ver. 1,  <em>Australian Antarctic Data Centre</em> - <a href="http://dx.doi.org/doi:10.26179/5d1af0ba45c03">doi:10.26179/5d1af0ba45c03</a>, Accessed: 2026-03-12
+
+\section{Notes}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Postprocessing Required:} No
+    \item This is a metadata-only documentation. Download data via BlueAnt to inspect full structure.
+\end{itemize}
+
+\end{document}

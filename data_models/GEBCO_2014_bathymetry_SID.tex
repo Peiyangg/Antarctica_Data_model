@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ GEBCO 2014 bathymetry SID}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} GEBCO\textbackslash{}_2014\textbackslash{}_bathymetry\textbackslash{}_SID
+    \item \textbf{BlueAnt Category:} TOPOGRAPHY
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} GEBCO 2014 bathymetry SID
+    \item \textbf{License:} CC-BY
+    \item \textbf{Authentication:} N/A
+\end{itemize}
+
+\section{Description}
+A global grid at 30 arc-second intervals. Originally published in 2014, last updated in April 2015. The data set is largely based on a database of ship-track soundings with interpolation between soundings guided by satellite-derived gravity data. Where they improve on this model, data sets generated from other methods are included. The grid is accompanied by a Source Identifier Grid (SID). This indicates if the corresponding cells in the GEBCO\textbackslash{}_2014 Grid are based on soundings, pre-generated grids or interpolation.
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{https://www.bodc.ac.uk/data/open_download/gebco/GEBCO_SID/zip/}{https://www.bodc.ac.uk/data/open\textbackslash{}_download/gebco/GEBCO\textbackslash{}_SID/zi...}
+    \item \textbf{Documentation URL:} \href{https://www.gebco.net/data_and_products/historical_data_sets/#gebco_2014}{https://www.gebco.net/data\textbackslash{}_and\textbackslash{}_products/historical\textbackslash{}_data\textbackslash{}_sets...}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\section{Citation}
+The GEBCO\textbackslash{}_2014 Grid, version 20150318, http://www.gebco.net
+
+\section{Notes}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Postprocessing Required:} No
+    \item This is a metadata-only documentation. Download data via BlueAnt to inspect full structure.
+\end{itemize}
+
+\end{document}

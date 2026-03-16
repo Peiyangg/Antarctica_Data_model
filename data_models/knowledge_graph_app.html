@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Southern Ocean Biodiversity – Data Knowledge Graph</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f7fa; overflow: hidden; height: 100vh; }
+
+/* Layout */
+#container { display: flex; height: 100vh; }
+#graph-panel { width: 75%; height: 100%; position: relative; background: #ffffff; }
+#info-panel { width: 25%; height: 100%; background: #f8f9fb; border-left: 2px solid #e0e4ea; overflow-y: auto; padding: 0; }
+
+/* Top bar container */
+#top-bar { position: absolute; top: 0; left: 0; width: 100%; z-index: 10; background: rgba(255,255,255,0.95); }
+
+/* Header bar */
+#header { padding: 10px 20px 0 20px; }
+#header h1 { font-size: 22px; color: #2c3e50; }
+#header p { font-size: 15px; color: #2c3e50; margin-top: 2px; }
+
+/* Filter bar */
+#filter-bar { padding: 6px 20px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #e0e4ea; }
+#filter-bar .filter-label { font-size: 14px; color: #7f8c8d; font-weight: 600; }
+
+/* Breadcrumb / nav */
+#breadcrumb { padding: 8px 20px; border-bottom: 1px solid #eee; font-size: 18px; color: #1a1a1a; }
+#breadcrumb a { color: #3498db; cursor: pointer; text-decoration: none; }
+#breadcrumb a:hover { text-decoration: underline; }
+
+/* Info panel styles */
+.panel-header { background: #2c3e50; color: white; padding: 18px; font-size: 20px; font-weight: 600; }
+.panel-section { padding: 14px 18px; border-bottom: 1px solid #e8ecf0; }
+.panel-section h3 { font-size: 18px; color: #2c3e50; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.panel-section p { font-size: 16px; color: #1a1a1a; line-height: 1.6; }
+.panel-section .label { font-weight: 600; color: #34495e; display: inline-block; min-width: 100px; }
+.panel-section .value { color: #1a1a1a; }
+.panel-section a { color: #3498db; text-decoration: none; word-break: break-all; font-size: 15px; }
+.panel-section a:hover { text-decoration: underline; }
+.panel-placeholder { padding: 40px 20px; text-align: center; color: #2c3e50; }
+.panel-placeholder p { font-size: 18px; margin-top: 8px; }
+
+/* Source list in panel */
+.source-item { padding: 12px 18px; border-bottom: 1px solid #eee; cursor: pointer; transition: background 0.15s; }
+.source-item:hover { background: #edf2f7; }
+.source-item.active { background: #dbeafe; border-left: 3px solid #3498db; }
+.source-item .source-name { font-size: 17px; font-weight: 600; color: #2c3e50; }
+.source-item .source-desc { font-size: 15px; color: #2c3e50; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* D3 graph styles */
+#graph-svg { width: 100%; height: 100%; }
+.node-group { cursor: pointer; }
+.node-circle { stroke: #fff; stroke-width: 2.5px; transition: r 0.2s; }
+.node-circle:hover { stroke: #2c3e50; stroke-width: 4px; }
+.node-circle.selected { stroke: #e74c3c; stroke-width: 5px; }
+.node-label { font-size: 15px; font-weight: 600; fill: #000000; text-anchor: middle; pointer-events: none; }
+.node-sublabel { font-size: 12px; fill: #333333; text-anchor: middle; pointer-events: none; }
+.link { fill: none; stroke-opacity: 0.5; }
+.link-label { font-size: 11px; fill: #1a1a1a; text-anchor: middle; pointer-events: none; font-weight: 600; }
+.link.primary { stroke: #2c3e50; stroke-width: 3px; stroke-opacity: 0.7; }
+.link.secondary { stroke: #95a5a6; stroke-width: 1.8px; stroke-opacity: 0.4; stroke-dasharray: 6,4; }
+.link.contextual { stroke: #7f8c8d; stroke-width: 1.5px; stroke-opacity: 0.4; }
+
+/* Legend */
+#legend { position: absolute; bottom: 12px; left: 12px; background: rgba(255,255,255,0.95);
+  border: 1px solid #ddd; border-radius: 6px; padding: 12px 16px; font-size: 15px; z-index: 10; }
+#legend h4 { font-size: 15px; margin-bottom: 6px; color: #1a1a1a; }
+.legend-item { display: flex; align-items: center; margin: 3px 0; }
+.legend-dot { width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; flex-shrink: 0; }
+.legend-line { width: 20px; height: 0; margin-right: 6px; flex-shrink: 0; }
+
+/* Back button */
+.back-btn { display: inline-block; padding: 6px 16px; background: #3498db; color: white;
+  border-radius: 4px; cursor: pointer; font-size: 16px; margin-right: 8px; }
+.back-btn:hover { background: #2980b9; }
+
+/* Reset layout button */
+#reset-btn { position: absolute; bottom: 12px; right: 28%; z-index: 10; background: #2c3e50; color: white;
+  padding: 8px 16px; border-radius: 5px; font-size: 16px; cursor: pointer; user-select: none;
+  transition: background 0.15s; }
+#reset-btn:hover { background: #3498db; }
+
+/* Badge */
+.badge { display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 14px; font-weight: 600; color: white; }
+
+/* Catalog filter buttons */
+#catalog-filter { display: inline-flex; gap: 4px; }
+.filter-btn { display: inline-block; padding: 4px 14px; border-radius: 14px; font-size: 13px; font-weight: 600;
+  cursor: pointer; border: 2px solid #bdc3c7; background: #fff; color: #2c3e50; transition: all 0.15s; user-select: none; }
+.filter-btn:hover { border-color: #3498db; color: #3498db; }
+.filter-btn.active { background: #2c3e50; color: white; border-color: #2c3e50; }
+.filter-btn.active[data-catalog="blueant"] { background: #2980B9; border-color: #2980B9; }
+.filter-btn.active[data-catalog="cmems"] { background: #27AE60; border-color: #27AE60; }
+
+/* Collapsible sections */
+.section-header { display: flex; align-items: center; cursor: pointer; padding: 14px 18px;
+  border-bottom: 1px solid #e8ecf0; user-select: none; transition: background 0.15s; }
+.section-header:hover { background: #edf2f7; }
+.section-header h3 { font-size: 18px; color: #2c3e50; margin: 0; text-transform: uppercase; letter-spacing: 0.5px; flex: 1; }
+.section-toggle { font-size: 16px; color: #2c3e50; margin-right: 10px; transition: transform 0.2s; display: inline-block; }
+.section-toggle.open { transform: rotate(90deg); }
+.section-body { padding: 0 18px 14px 18px; border-bottom: 1px solid #e8ecf0; overflow: hidden; }
+.section-body.collapsed { display: none; }
+</style>
+</head>
+<body>
+<div id="container">
+  <div id="graph-panel">
+    <div id="top-bar">
+      <div id="header">
+        <h1>Southern Ocean Biodiversity – Data Integration Knowledge Graph</h1>
+        <p>Click on a category node to explore its data sources. <span id="source-count-text">106 datasets across 10 categories.</span></p>
+      </div>
+      <div id="filter-bar">
+        <span class="filter-label">Data Catalog:</span>
+        <span id="catalog-filter">
+          <span class="filter-btn active" data-catalog="all" onclick="setCatalogFilter('all')">All (106)</span>
+          <span class="filter-btn" data-catalog="blueant" onclick="setCatalogFilter('blueant')">BlueAnt (99)</span>
+          <span class="filter-btn" data-catalog="cmems" onclick="setCatalogFilter('cmems')">CMEMS (7)</span>
+        </span>
+      </div>
+      <div id="breadcrumb"><span id="breadcrumb-text">All Categories</span></div>
+    </div>
+    <svg id="graph-svg"></svg>
+    <div id="reset-btn" onclick="resetLayout()" title="Re-run force layout">&#x21bb; Reset Layout</div>
+    <div id="legend"></div>
+  </div>
+  <div id="info-panel">
+    <div class="panel-header" id="panel-title">Data Source Details</div>
+    <div id="panel-content">
+      <div class="panel-placeholder">
+        <p style="font-size:28px">&#128269;</p>
+        <p>Click on a node in the graph to view its metadata and data sources.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA: Categories (top-level nodes)
+// ============================================================
+const categories = [
+  { id: "biological", label: "Biological Data", sublabel: "6 sources", count: 6,
+    color: "#E74C3C", role: "response",
+    description: "In-situ observations of marine species. Central response variable for biodiversity analysis.",
+    linkToBio: null },
+  { id: "seaice", label: "Sea Ice", sublabel: "20 sources", count: 20,
+    color: "#F39C12", role: "primary",
+    description: "Satellite-derived sea ice concentration, extent, freeboard, and phenology data.",
+    linkToBio: "Habitat control – sea ice extent controls distribution of ice-dependent species (krill, penguins, seals)" },
+  { id: "sst", label: "Sea Surface\nTemperature", sublabel: "10 sources", count: 10,
+    color: "#F39C12", role: "primary",
+    description: "Ocean surface temperature from satellites and reanalysis products.",
+    linkToBio: "Thermal tolerance – temperature controls species distribution through tolerance limits and metabolic rates" },
+  { id: "ocean_color", label: "Ocean Color\n(Chlorophyll-a)", sublabel: "11 sources", count: 11,
+    color: "#F39C12", role: "primary",
+    description: "Satellite chlorophyll-a and ocean color products (MODIS, VIIRS, SeaWiFS).",
+    linkToBio: "Food web (bottom-up) – phytoplankton drives zooplankton abundance through food availability" },
+  { id: "oceanographic", label: "Oceanographic\nData", sublabel: "9 sources", count: 9,
+    color: "#F39C12", role: "primary",
+    description: "In-situ and gridded oceanographic data: Argo floats, sea surface height, currents.",
+    linkToBio: "Transport & connectivity – ocean currents transport plankton and create frontal aggregation zones" },
+  { id: "altimetry", label: "Altimetry", sublabel: "7 sources", count: 7,
+    color: "#1ABC9C", role: "secondary",
+    description: "Satellite altimetry measuring sea surface height for ocean circulation mapping.",
+    linkToBio: "Current mapping & eddy detection – supports front identification linked to biodiversity hotspots" },
+  { id: "meteorological", label: "Meteorological\nData", sublabel: "1 source", count: 1,
+    color: "#1ABC9C", role: "secondary",
+    description: "Atmospheric data: wind, air temperature, pressure.",
+    linkToBio: "Atmospheric forcing – wind drives mixing, upwelling, and sea ice dynamics" },
+  { id: "topography", label: "Topography /\nBathymetry", sublabel: "31 sources", count: 31,
+    color: "#95A5A6", role: "context",
+    description: "Seafloor depth and topographic data: GEBCO, Bedmap2, ETOPO, Antarctic Digital Database.",
+    linkToBio: "Habitat structure – depth and topographic features define habitat types (shelf, slope, deep ocean)" },
+  { id: "reanalysis", label: "Reanalysis\nProducts", sublabel: "3 sources", count: 3,
+    color: "#95A5A6", role: "context",
+    description: "Model-based reconstructions filling environmental data gaps using physics and observations (NCEP, ERA).",
+    linkToBio: "Gap-filling & long-term baseline – provides complete environmental fields where observations are sparse" },
+  { id: "sdm", label: "Species Distribution\nModel Layers", sublabel: "1 source", count: 1,
+    color: "#95A5A6", role: "context",
+    description: "Pre-processed environmental predictor layers for species distribution modeling.",
+    linkToBio: "Integrated predictors – ready-to-use environmental layers for habitat suitability modeling" }
+];
+
+// ============================================================
+// DATA: Edges between categories
+// ============================================================
+const edges = [
+  { source: "seaice", target: "biological", type: "primary", label: "Habitat control" },
+  { source: "sst", target: "biological", type: "primary", label: "Thermal tolerance" },
+  { source: "ocean_color", target: "biological", type: "primary", label: "Food web" },
+  { source: "oceanographic", target: "biological", type: "primary", label: "Transport" },
+  { source: "topography", target: "biological", type: "contextual", label: "Spatial structure" },
+  { source: "reanalysis", target: "biological", type: "contextual", label: "Gap-filling" },
+  { source: "sdm", target: "biological", type: "contextual", label: "Modeling" },
+  { source: "sst", target: "seaice", type: "secondary", label: "Energy balance" },
+  { source: "sst", target: "ocean_color", type: "secondary", label: "Fronts → blooms" },
+  { source: "meteorological", target: "seaice", type: "secondary", label: "Atmospheric forcing" },
+  { source: "meteorological", target: "ocean_color", type: "secondary", label: "Wind mixing" },
+  { source: "altimetry", target: "oceanographic", type: "secondary", label: "Current mapping" },
+  { source: "altimetry", target: "sst", type: "secondary", label: "Front detection" },
+  { source: "topography", target: "seaice", type: "contextual", label: "Polynya control" },
+  { source: "topography", target: "oceanographic", type: "contextual", label: "Topographic steering" }
+];
+
+// ============================================================
+// DATA: Individual sources (loaded inline from JSON export)
+// ============================================================
+let allSources = [];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentView = "overview"; // "overview", "category", or "subgroup"
+let selectedCategory = null;
+let selectedSubgroup = null;
+let selectedSource = null;
+let activeCatalog = "all"; // "all", "blueant", "cmems", etc.
+
+function filteredSources() {
+  if (activeCatalog === "all") return allSources;
+  return allSources.filter(s => s.catalog === activeCatalog);
+}
+
+function updateCategoryCounts() {
+  const sources = filteredSources();
+  const total = sources.length;
+  categories.forEach(cat => {
+    const n = sources.filter(s => s.category_id === cat.id).length;
+    cat.count = n;
+    cat.sublabel = n === 1 ? "1 source" : `${n} sources`;
+  });
+  const activeCatCount = categories.filter(c => c.count > 0).length;
+  const el = document.getElementById("source-count-text");
+  if (el) {
+    const label = activeCatalog === "all" ? "" : ` (${activeCatalog === "blueant" ? "BlueAnt" : activeCatalog.toUpperCase()})`;
+    el.textContent = `${total} datasets across ${activeCatCount} categories${label}.`;
+  }
+}
+
+function setCatalogFilter(catalog) {
+  activeCatalog = catalog;
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.getAttribute("data-catalog") === catalog);
+  });
+  updateCategoryCounts();
+  // Re-render current view
+  if (currentView === "overview") renderOverview();
+  else if (currentView === "subgroup" && selectedCategory && selectedSubgroup) drillDownSubgroup(selectedCategory, selectedSubgroup);
+  else if (currentView === "category" && selectedCategory) drillDown(selectedCategory);
+}
+
+function updateFilterBtnCounts() {
+  const counts = {};
+  allSources.forEach(s => { counts[s.catalog] = (counts[s.catalog] || 0) + 1; });
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    const cat = btn.getAttribute("data-catalog");
+    if (cat === "all") btn.textContent = `All (${allSources.length})`;
+    else if (counts[cat] !== undefined) btn.textContent = `${cat === 'blueant' ? 'BlueAnt' : cat.toUpperCase()} (${counts[cat]})`;
+  });
+}
+
+// Layout freeze state
+let currentSim = null;
+let layoutFrozen = false;
+let _overviewRefs = null;  // {nodes, links, nodeG, linkLine, linkLabel}
+let _drillRefs = null;     // {nodes, links, nodeG, linkLine}
+
+// Data type colors (for source-level nodes)
+const DATA_TYPE_COLORS = {
+  gridded:   "#3498DB",
+  imagery:   "#E67E22",
+  in_situ:   "#2ECC71",
+  model:     "#9B59B6",
+  vector:    "#1ABC9C",
+  ancillary: "#95A5A6"
+};
+const DATA_TYPE_LABELS = {
+  gridded:   "Gridded",
+  imagery:   "Imagery",
+  in_situ:   "Field Observation",
+  model:     "Model Output",
+  vector:    "Map / Boundary",
+  ancillary: "Ancillary / Support"
+};
+
+// Subgroup colors
+const SUBGROUP_COLORS = {
+  // Topography (existing)
+  "Global Ocean Bathymetry": "#2980B9",
+  "Southern Ocean & Antarctic Bathymetry": "#1ABC9C",
+  "Regional Bathymetry": "#8E44AD",
+  "Surface Elevation & Digital Elevation Models": "#D35400",
+  "Coastline & Boundary Data": "#27AE60",
+  // Biological
+  "Plankton Surveys": "#E74C3C",
+  "Animal Tracking": "#C0392B",
+  "Ecosystem Models": "#922B21",
+  // Sea Ice
+  "Sea Ice Concentration": "#2980B9",
+  "Landfast Ice & Ice Edge": "#1F618D",
+  "Sea Ice Freeboard": "#5DADE2",
+  "Sea Ice Dynamics": "#AED6F1",
+  "Sea Ice Indicators": "#7FB3D8",
+  "Imagery & Ancillary": "#85929E",
+  // SST
+  "Optimum Interpolation SST": "#E67E22",
+  "Reconstructed SST": "#CA6F1E",
+  "Single-Sensor Satellite SST": "#F39C12",
+  "Multi-Sensor Blended SST": "#D4AC0D",
+  // Ocean Color
+  "Chlorophyll-a Products": "#27AE60",
+  "Remote Sensing Reflectance": "#1E8449",
+  "Derived Climatologies": "#82E0AA",
+  "Biogeochemistry": "#58D68D",
+  // Oceanographic
+  "Ocean Climatologies": "#8E44AD",
+  "Argo Float Data": "#6C3483",
+  "Acoustic Environment": "#BB8FCE",
+  "Ocean Reanalysis": "#7D3C98",
+  // Altimetry
+  "Sea Surface Height": "#1ABC9C",
+  "Lagrangian Dynamics": "#148F77",
+  "Wave Reanalysis": "#76D7C4",
+  // Reanalysis
+  "Atmospheric Reanalysis": "#7F8C8D",
+  "Wind Products": "#566573"
+};
+
+// ============================================================
+// SVG SETUP
+// ============================================================
+const svg = d3.select("#graph-svg");
+const width = () => document.getElementById("graph-panel").clientWidth;
+const height = () => document.getElementById("graph-panel").clientHeight;
+
+const g = svg.append("g"); // Main group for zoom
+
+// Zoom behavior
+const zoom = d3.zoom()
+  .scaleExtent([0.3, 4])
+  .on("zoom", (event) => g.attr("transform", event.transform));
+svg.call(zoom);
+
+// Arrow marker
+svg.append("defs").append("marker")
+  .attr("id", "arrowhead").attr("viewBox", "0 -5 10 10")
+  .attr("refX", 20).attr("refY", 0).attr("markerWidth", 8).attr("markerHeight", 8)
+  .attr("orient", "auto")
+  .append("path").attr("d", "M0,-4L10,0L0,4").attr("fill", "#888");
+
+// ============================================================
+// RENDER: Overview (category-level graph)
+// ============================================================
+function freezeLayout(nodes, sim) {
+  if (layoutFrozen) return;
+  layoutFrozen = true;
+  sim.stop();
+  // Pin every node at its current position
+  nodes.forEach(d => { d.fx = d.x; d.fy = d.y; });
+}
+
+function manualTick() {
+  if (currentView === "overview" && _overviewRefs) {
+    const { nodeG, linkLine, linkLabel } = _overviewRefs;
+    linkLine.attr("x1", d => d.source.x).attr("y1", d => d.source.y)
+            .attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+    linkLabel.attr("x", d => (d.source.x + d.target.x) / 2)
+             .attr("y", d => (d.source.y + d.target.y) / 2 - 4);
+    nodeG.attr("transform", d => `translate(${d.x},${d.y})`);
+  } else if ((currentView === "category" || currentView === "subgroup") && _drillRefs) {
+    const { nodeG, linkLine } = _drillRefs;
+    linkLine.attr("x1", d => d.source.x).attr("y1", d => d.source.y)
+            .attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+    nodeG.attr("transform", d => `translate(${d.x},${d.y})`);
+  }
+}
+
+function resetLayout() {
+  layoutFrozen = false;
+  if (currentView === "overview") {
+    renderOverview();
+  } else if (currentView === "subgroup" && selectedCategory && selectedSubgroup) {
+    drillDownSubgroup(selectedCategory, selectedSubgroup);
+  } else if (currentView === "category" && selectedCategory) {
+    drillDown(selectedCategory);
+  }
+}
+
+function renderOverview() {
+  currentView = "overview";
+  selectedCategory = null;
+  selectedSource = null;
+  layoutFrozen = false;
+  g.selectAll("*").remove();
+  document.getElementById("breadcrumb-text").innerHTML = "All Categories";
+
+  // Show placeholder in panel
+  showPanelPlaceholder();
+  showOverviewLegend();
+
+  const w = width(), h = height();
+
+  // Build D3 nodes/links — only include categories with sources under current filter
+  const visibleCats = categories.filter(c => c.count > 0);
+  const visibleIds = new Set(visibleCats.map(c => c.id));
+  const nodes = visibleCats.map(d => ({...d}));
+  const links = edges
+    .filter(d => visibleIds.has(d.source) && visibleIds.has(d.target))
+    .map(d => ({
+      source: nodes.find(n => n.id === d.source),
+      target: nodes.find(n => n.id === d.target),
+      type: d.type, label: d.label
+    }));
+
+  // Force simulation
+  const sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links).distance(240).strength(0.35))
+    .force("charge", d3.forceManyBody().strength(-1400))
+    .force("center", d3.forceCenter(w / 2, h / 2 + 20))
+    .force("collision", d3.forceCollide().radius(d => Math.sqrt(d.count) * 7 + 55));
+  currentSim = sim;
+
+  // Draw edges
+  const linkG = g.selectAll(".link-group").data(links).enter().append("g");
+  const linkLine = linkG.append("line")
+    .attr("class", d => "link " + d.type)
+    .attr("marker-end", "url(#arrowhead)");
+  const linkLabel = linkG.append("text")
+    .attr("class", "link-label")
+    .text(d => d.label);
+
+  // Draw nodes
+  const nodeG = g.selectAll(".node-group").data(nodes).enter().append("g")
+    .attr("class", "node-group")
+    .call(d3.drag()
+      .on("start", (e, d) => {
+        freezeLayout(nodes, sim);
+        d.fx = d.x; d.fy = d.y;
+      })
+      .on("drag", (e, d) => {
+        d.fx = e.x; d.fy = e.y;
+        d.x = e.x; d.y = e.y;
+        manualTick();
+      })
+      .on("end", (e, d) => { /* keep pinned */ }));
+
+  // Store refs for manualTick
+  _overviewRefs = { nodes, links, nodeG, linkLine, linkLabel };
+
+  nodeG.append("circle")
+    .attr("class", "node-circle")
+    .attr("r", d => Math.sqrt(d.count) * 7 + 30)
+    .attr("fill", d => d.color);
+
+  // Labels (handle multi-line with \n)
+  nodeG.each(function(d) {
+    const lines = d.label.split("\n");
+    const el = d3.select(this);
+    lines.forEach((line, i) => {
+      el.append("text")
+        .attr("class", "node-label")
+        .attr("dy", (i - (lines.length - 1) / 2) * 18)
+        .text(line);
+    });
+    el.append("text")
+      .attr("class", "node-sublabel")
+      .attr("dy", ((lines.length - 1) / 2) * 18 + 20)
+      .style("fill", "white")
+      .text(d.sublabel);
+  });
+
+  // Click handler → drill down directly
+  nodeG.on("click", (event, d) => {
+    event.stopPropagation();
+    drillDown(d);
+  });
+
+  // Tick
+  sim.on("tick", () => {
+    linkLine.attr("x1", d => d.source.x).attr("y1", d => d.source.y)
+            .attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+    linkLabel.attr("x", d => (d.source.x + d.target.x) / 2)
+             .attr("y", d => (d.source.y + d.target.y) / 2 - 4);
+    nodeG.attr("transform", d => `translate(${d.x},${d.y})`);
+  });
+}
+
+// ============================================================
+// RENDER: Drill-down into a category
+// ============================================================
+function drillDown(cat) {
+  currentView = "category";
+  selectedCategory = cat;
+  selectedSubgroup = null;
+  layoutFrozen = false;
+  g.selectAll("*").remove();
+
+  document.getElementById("breadcrumb-text").innerHTML =
+    `<a onclick="renderOverview()">All Categories</a> &rsaquo; <strong>${cat.label.replace(/\n/g, ' ')}</strong>`;
+
+  const sources = filteredSources().filter(s => s.category_id === cat.id);
+  const w = width(), h = height();
+
+  // Check if sources have subgroups
+  const hasSubgroups = sources.some(s => s.subgroup);
+  if (hasSubgroups) {
+    renderSubgroupView(cat, sources, w, h);
+    return;
+  }
+
+  // --- Standard flat layout (no subgroups) ---
+  renderFlatDrillDown(cat, sources, w, h);
+}
+
+function renderSubgroupView(cat, sources, w, h) {
+  // Group sources by subgroup
+  const groups = {};
+  sources.forEach(s => {
+    const g_name = s.subgroup || 'Other';
+    if (!groups[g_name]) groups[g_name] = [];
+    groups[g_name].push(s);
+  });
+  const groupNames = Object.keys(groups);
+
+  // Center node = category
+  const centerNode = { id: cat.id, label: cat.label, color: cat.color, r: 60, isCenter: true, fx: w/2, fy: h/2 + 20 };
+
+  // Subgroup nodes – uniform lighter shade of category color
+  const subgroupLighter = d3.color(cat.color).brighter(0.6).formatHex();
+  const subgroupNodes = groupNames.map((name, i) => ({
+    id: `subgrp_${i}`, label: name, color: subgroupLighter,
+    r: Math.sqrt(groups[name].length) * 10 + 20, isCenter: false, isSubgroup: true,
+    subgroupName: name, count: groups[name].length
+  }));
+
+  const allNodes = [centerNode, ...subgroupNodes];
+  const links = subgroupNodes.map(s => ({ source: centerNode, target: s }));
+
+  const sim = d3.forceSimulation(allNodes)
+    .force("link", d3.forceLink(links).distance(220).strength(0.5))
+    .force("charge", d3.forceManyBody().strength(-800))
+    .force("center", d3.forceCenter(w/2, h/2 + 20))
+    .force("collision", d3.forceCollide().radius(d => d.r + 40));
+  currentSim = sim;
+
+  const linkLine = g.selectAll(".link").data(links).enter().append("line")
+    .attr("class", "link primary")
+    .style("stroke", cat.color).style("stroke-opacity", 0.3);
+
+  const nodeG = g.selectAll(".node-group").data(allNodes).enter().append("g")
+    .attr("class", "node-group")
+    .call(d3.drag()
+      .on("start", (e, d) => {
+        if (!d.isCenter) { freezeLayout(allNodes, sim); d.fx = d.x; d.fy = d.y; }
+      })
+      .on("drag", (e, d) => {
+        if (!d.isCenter) { d.fx = e.x; d.fy = e.y; d.x = e.x; d.y = e.y; manualTick(); }
+      })
+      .on("end", (e, d) => {}));
+
+  _drillRefs = { nodes: allNodes, links, nodeG, linkLine };
+
+  nodeG.append("circle")
+    .attr("class", "node-circle")
+    .attr("r", d => d.r)
+    .attr("fill", d => d.color);
+
+  // Labels
+  nodeG.each(function(d) {
+    const el = d3.select(this);
+    if (d.isCenter) {
+      const lines = d.label.split("\n");
+      lines.forEach((line, i) => {
+        el.append("text").attr("class", "node-label")
+          .attr("dy", (i - (lines.length-1)/2) * 18)
+          .style("fill", "white").style("font-size", "15px").text(line);
+      });
+    } else {
+      // Subgroup label: wrap long names
+      const words = d.label.split(/\s+/);
+      let lines = []; let cur = '';
+      words.forEach(w => {
+        if ((cur + ' ' + w).trim().length > 18) { lines.push(cur.trim()); cur = w; }
+        else { cur = (cur + ' ' + w).trim(); }
+      });
+      if (cur) lines.push(cur);
+      lines.forEach((line, i) => {
+        el.append("text").attr("class", "node-label")
+          .attr("dy", (i - (lines.length-1)/2) * 15)
+          .style("font-size", "12px").text(line);
+      });
+      el.append("text").attr("class", "node-sublabel")
+        .attr("dy", ((lines.length-1)/2) * 15 + 16)
+        .text(`${d.count} sources`);
+    }
+  });
+
+  // Click subgroup → drill into it
+  nodeG.filter(d => d.isSubgroup).on("click", (event, d) => {
+    event.stopPropagation();
+    drillDownSubgroup(cat, d.subgroupName);
+  });
+
+  // Click center → back to overview
+  nodeG.filter(d => d.isCenter).on("click", (event, d) => {
+    event.stopPropagation();
+    renderOverview();
+  });
+
+  // Panel: show subgroup list
+  showSubgroupPanel(cat, groups);
+
+  sim.on("tick", () => {
+    linkLine.attr("x1", d => d.source.x).attr("y1", d => d.source.y)
+            .attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+    nodeG.attr("transform", d => `translate(${d.x},${d.y})`);
+  });
+}
+
+// ============================================================
+// SVG ICONS for data types (drawn inside source nodes)
+// ============================================================
+function appendDataTypeIcon(el, dataType, r) {
+  const s = r * 0.42;  // scale to fit inside circle
+  const ig = el.append("g").attr("class", "dt-icon").style("pointer-events", "none");
+
+  switch (dataType) {
+    case 'gridded': {
+      // Regular hexagon
+      const hr = s * 0.95;
+      let hexPts = '';
+      for (let i = 0; i < 6; i++) {
+        const a = Math.PI / 6 + i * Math.PI / 3; // flat-top hexagon
+        hexPts += `${Math.cos(a) * hr},${Math.sin(a) * hr} `;
+      }
+      ig.append("polygon").attr("points", hexPts.trim())
+        .attr("fill", "none").attr("stroke", "white").attr("stroke-width", 1.8)
+        .attr("stroke-linejoin", "round");
+      break;
+    }
+    case 'imagery': {
+      // Image/photo frame with mountain + sun
+      ig.append("rect").attr("x", -s).attr("y", -s*0.75).attr("width", s*2).attr("height", s*1.5)
+        .attr("rx", 1).attr("fill", "none").attr("stroke", "white").attr("stroke-width", 1.5);
+      ig.append("circle").attr("cx", -s*0.45).attr("cy", -s*0.3).attr("r", s*0.2)
+        .attr("fill", "white");
+      ig.append("polyline")
+        .attr("points", `${-s},${s*0.75} ${-s*0.25},${-s*0.05} ${s*0.15},${s*0.4} ${s*0.5},${s*0.05} ${s},${s*0.75}`)
+        .attr("fill", "none").attr("stroke", "white").attr("stroke-width", 1.2);
+      break;
+    }
+    case 'in_situ': {
+      // Location pin / marker
+      const pr = s * 0.9;
+      ig.append("path")
+        .attr("d", `M0,${-pr} C${-pr*0.6},${-pr} ${-pr},${-pr*0.55} ${-pr},${-pr*0.15}
+          C${-pr},${pr*0.35} 0,${pr} 0,${pr}
+          C0,${pr} ${pr},${pr*0.35} ${pr},${-pr*0.15}
+          C${pr},${-pr*0.55} ${pr*0.6},${-pr} 0,${-pr} Z`)
+        .attr("fill", "none").attr("stroke", "white").attr("stroke-width", 1.5);
+      ig.append("circle").attr("cx", 0).attr("cy", -pr*0.25).attr("r", pr*0.25)
+        .attr("fill", "white");
+      break;
+    }
+    case 'model': {
+      // Chip / processor
+      const cs = s * 0.55;
+      ig.append("rect").attr("x", -cs).attr("y", -cs).attr("width", cs*2).attr("height", cs*2)
+        .attr("rx", 1.5).attr("fill", "none").attr("stroke", "white").attr("stroke-width", 1.5);
+      ig.append("rect").attr("x", -cs*0.4).attr("y", -cs*0.4).attr("width", cs*0.8).attr("height", cs*0.8)
+        .attr("fill", "none").attr("stroke", "white").attr("stroke-width", 1);
+      const pin = s * 0.35;
+      [-cs*0.55, 0, cs*0.55].forEach(p => {
+        ig.append("line").attr("x1", p).attr("y1", -cs).attr("x2", p).attr("y2", -cs - pin)
+          .attr("stroke", "white").attr("stroke-width", 1.2);
+        ig.append("line").attr("x1", p).attr("y1", cs).attr("x2", p).attr("y2", cs + pin)
+          .attr("stroke", "white").attr("stroke-width", 1.2);
+        ig.append("line").attr("x1", -cs).attr("y1", p).attr("x2", -cs - pin).attr("y2", p)
+          .attr("stroke", "white").attr("stroke-width", 1.2);
+        ig.append("line").attr("x1", cs).attr("y1", p).attr("x2", cs + pin).attr("y2", p)
+          .attr("stroke", "white").attr("stroke-width", 1.2);
+      });
+      break;
+    }
+    case 'vector': {
+      // Folded map with pin
+      const ms = s * 1.4;
+      // Folded map (parallelogram) — shifted down
+      const my = ms * 0.25;
+      ig.append("path")
+        .attr("d", `M${-ms},${my+ms*0.35} L${-ms*0.3},${my-ms*0.15} L${ms},${my-ms*0.15} L${ms*0.3},${my+ms*0.35} Z`)
+        .attr("fill", "none").attr("stroke", "white").attr("stroke-width", 1.8)
+        .attr("stroke-linejoin", "round");
+      // Fold lines
+      ig.append("line").attr("x1", -ms*0.35).attr("y1", my+ms*0.35)
+        .attr("x2", ms*0.35).attr("y2", my-ms*0.15)
+        .attr("stroke", "white").attr("stroke-width", 1.2);
+      // Pin — centered above map
+      const px = 0, py = -ms*0.35;
+      const pr = ms * 0.28;
+      ig.append("path")
+        .attr("d", `M${px},${py-pr} C${px-pr*0.6},${py-pr} ${px-pr},${py-pr*0.5} ${px-pr},${py-pr*0.1}
+          C${px-pr},${py+pr*0.4} ${px},${py+pr} ${px},${py+pr}
+          C${px},${py+pr} ${px+pr},${py+pr*0.4} ${px+pr},${py-pr*0.1}
+          C${px+pr},${py-pr*0.5} ${px+pr*0.6},${py-pr} ${px},${py-pr} Z`)
+        .attr("fill", "none").attr("stroke", "white").attr("stroke-width", 1.5);
+      ig.append("circle").attr("cx", px).attr("cy", py-pr*0.25)
+        .attr("r", pr*0.25).attr("fill", "white");
+      break;
+    }
+    case 'ancillary': {
+      // Gear / cog
+      const gr = s * 0.32;
+      ig.append("circle").attr("cx", 0).attr("cy", 0).attr("r", gr)
+        .attr("fill", "none").attr("stroke", "white").attr("stroke-width", 1.5);
+      for (let i = 0; i < 6; i++) {
+        const a = i * Math.PI / 3;
+        ig.append("line")
+          .attr("x1", Math.cos(a) * (gr + 1)).attr("y1", Math.sin(a) * (gr + 1))
+          .attr("x2", Math.cos(a) * s * 0.9).attr("y2", Math.sin(a) * s * 0.9)
+          .attr("stroke", "white").attr("stroke-width", 2).attr("stroke-linecap", "round");
+      }
+      break;
+    }
+  }
+}
+
+function buildSourceLinks(centerNode, sourceNodes) {
+  // Build links: if a source derives_from another source in this view, link to parent.
+  // Otherwise link to center.
+  const nameToNode = {};
+  sourceNodes.forEach(n => { nameToNode[n.sourceData.name] = n; });
+  const links = [];
+  sourceNodes.forEach(sn => {
+    const parentName = sn.sourceData.derives_from;
+    const parentNode = parentName ? nameToNode[parentName] : null;
+    if (parentNode) {
+      links.push({ source: parentNode, target: sn, isDerivation: true });
+    } else {
+      links.push({ source: centerNode, target: sn, isDerivation: false });
+    }
+  });
+  return links;
+}
+
+function drillDownSubgroup(cat, subgroupName) {
+  currentView = "subgroup";
+  selectedCategory = cat;
+  selectedSubgroup = subgroupName;
+  layoutFrozen = false;
+  g.selectAll("*").remove();
+
+  const catLabel = cat.label.replace(/\n/g, ' ');
+  document.getElementById("breadcrumb-text").innerHTML =
+    `<a onclick="renderOverview()">All Categories</a> &rsaquo; <a onclick="drillDown(categories.find(c=>c.id==='${cat.id}'))">${catLabel}</a> &rsaquo; <strong>${subgroupName}</strong>`;
+
+  const sources = filteredSources().filter(s => s.category_id === cat.id && s.subgroup === subgroupName);
+  const w = width(), h = height();
+  const sgColor = d3.color(cat.color).brighter(0.6).formatHex();
+
+  // Center = subgroup, surrounding = individual sources
+  const centerNode = { id: 'sg_center', label: subgroupName, color: sgColor, r: 50, isCenter: true, fx: w/2, fy: h/2 + 20 };
+  const sourceNodes = sources.map((s, i) => ({
+    id: `src_${i}`, label: s.name,
+    color: DATA_TYPE_COLORS[s.data_type] || d3.color(sgColor).brighter(0.4).formatHex(),
+    r: 26, isCenter: false, sourceData: s
+  }));
+  const allNodes = [centerNode, ...sourceNodes];
+  const links = buildSourceLinks(centerNode, sourceNodes);
+
+  const sim = d3.forceSimulation(allNodes)
+    .force("link", d3.forceLink(links).distance(180).strength(0.5))
+    .force("charge", d3.forceManyBody().strength(-400))
+    .force("center", d3.forceCenter(w/2, h/2 + 20))
+    .force("collision", d3.forceCollide().radius(d => d.r + 30));
+  currentSim = sim;
+
+  const linkLine = g.selectAll(".link").data(links).enter().append("line")
+    .attr("class", d => d.isDerivation ? "link secondary" : "link primary")
+    .style("stroke", d => d.isDerivation ? "#e74c3c" : sgColor)
+    .style("stroke-opacity", d => d.isDerivation ? 0.6 : 0.3);
+
+  const nodeG = g.selectAll(".node-group").data(allNodes).enter().append("g")
+    .attr("class", "node-group")
+    .call(d3.drag()
+      .on("start", (e, d) => {
+        if (!d.isCenter) { freezeLayout(allNodes, sim); d.fx = d.x; d.fy = d.y; }
+      })
+      .on("drag", (e, d) => {
+        if (!d.isCenter) { d.fx = e.x; d.fy = e.y; d.x = e.x; d.y = e.y; manualTick(); }
+      })
+      .on("end", (e, d) => {}));
+
+  _drillRefs = { nodes: allNodes, links, nodeG, linkLine };
+
+  nodeG.append("circle")
+    .attr("class", "node-circle")
+    .attr("r", d => d.r)
+    .attr("fill", d => d.color);
+
+  // Add data-type icons inside source nodes
+  nodeG.filter(d => !d.isCenter).each(function(d) {
+    appendDataTypeIcon(d3.select(this), d.sourceData.data_type, d.r);
+  });
+
+  nodeG.each(function(d) {
+    const el = d3.select(this);
+    if (d.isCenter) {
+      const words = d.label.split(/\s+/);
+      let lines = []; let cur = '';
+      words.forEach(w => {
+        if ((cur + ' ' + w).trim().length > 16) { lines.push(cur.trim()); cur = w; }
+        else { cur = (cur + ' ' + w).trim(); }
+      });
+      if (cur) lines.push(cur);
+      lines.forEach((line, i) => {
+        el.append("text").attr("class", "node-label")
+          .attr("dy", (i - (lines.length-1)/2) * 16)
+          .style("fill", "white").style("font-size", "13px").text(line);
+      });
+    } else {
+      let name = d.label.length > 35 ? d.label.substring(0, 33) + "..." : d.label;
+      el.append("text").attr("class", "node-label")
+        .attr("dy", d.r + 16).style("font-size", "12px")
+        .text(name);
+    }
+  });
+
+  nodeG.filter(d => !d.isCenter).on("click", (event, d) => {
+    event.stopPropagation();
+    selectedSource = d.sourceData;
+    showSourceInfo(d.sourceData, cat);
+    g.selectAll(".node-circle").classed("selected", false);
+    d3.select(event.currentTarget).select(".node-circle").classed("selected", true);
+  });
+
+  nodeG.filter(d => d.isCenter).on("click", (event, d) => {
+    event.stopPropagation();
+    drillDown(cat);
+  });
+
+  // Panel: source list within this subgroup
+  showSubgroupSourcesPanel(cat, subgroupName, sources);
+  showDataTypeLegend(sources);
+
+  sim.on("tick", () => {
+    linkLine.attr("x1", d => d.source.x).attr("y1", d => d.source.y)
+            .attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+    nodeG.attr("transform", d => `translate(${d.x},${d.y})`);
+  });
+}
+
+function renderFlatDrillDown(cat, sources, w, h) {
+  // Standard flat layout (no subgroups)
+  const centerNode = { id: cat.id, label: cat.label, color: cat.color, r: 60, isCenter: true, fx: w/2, fy: h/2 + 20 };
+  const sourceNodes = sources.map((s, i) => ({
+    id: `src_${i}`, label: s.name,
+    color: DATA_TYPE_COLORS[s.data_type] || d3.color(cat.color).brighter(0.5).formatHex(),
+    r: 26, isCenter: false, sourceData: s
+  }));
+  const allNodes = [centerNode, ...sourceNodes];
+  const links = buildSourceLinks(centerNode, sourceNodes);
+
+  const sim = d3.forceSimulation(allNodes)
+    .force("link", d3.forceLink(links).distance(200).strength(0.5))
+    .force("charge", d3.forceManyBody().strength(-500))
+    .force("center", d3.forceCenter(w/2, h/2 + 20))
+    .force("collision", d3.forceCollide().radius(d => d.r + 30));
+  currentSim = sim;
+
+  const linkLine = g.selectAll(".link").data(links).enter().append("line")
+    .attr("class", d => d.isDerivation ? "link secondary" : "link primary")
+    .style("stroke", d => d.isDerivation ? "#e74c3c" : cat.color)
+    .style("stroke-opacity", d => d.isDerivation ? 0.6 : 0.3);
+
+  const nodeG = g.selectAll(".node-group").data(allNodes).enter().append("g")
+    .attr("class", "node-group")
+    .call(d3.drag()
+      .on("start", (e, d) => {
+        if (!d.isCenter) { freezeLayout(allNodes, sim); d.fx = d.x; d.fy = d.y; }
+      })
+      .on("drag", (e, d) => {
+        if (!d.isCenter) { d.fx = e.x; d.fy = e.y; d.x = e.x; d.y = e.y; manualTick(); }
+      })
+      .on("end", (e, d) => {}));
+
+  _drillRefs = { nodes: allNodes, links, nodeG, linkLine };
+
+  nodeG.append("circle")
+    .attr("class", "node-circle")
+    .attr("r", d => d.r)
+    .attr("fill", d => d.color);
+
+  // Add data-type icons inside source nodes
+  nodeG.filter(d => !d.isCenter).each(function(d) {
+    appendDataTypeIcon(d3.select(this), d.sourceData.data_type, d.r);
+  });
+
+  nodeG.each(function(d) {
+    const el = d3.select(this);
+    if (d.isCenter) {
+      const lines = d.label.split("\n");
+      lines.forEach((line, i) => {
+        el.append("text").attr("class", "node-label")
+          .attr("dy", (i - (lines.length-1)/2) * 18)
+          .style("fill", "white").style("font-size", "15px").text(line);
+      });
+    } else {
+      let name = d.label.length > 35 ? d.label.substring(0, 33) + "..." : d.label;
+      el.append("text").attr("class", "node-label")
+        .attr("dy", d.r + 16).style("font-size", "12px")
+        .text(name);
+    }
+  });
+
+  nodeG.filter(d => !d.isCenter).on("click", (event, d) => {
+    event.stopPropagation();
+    selectedSource = d.sourceData;
+    showSourceInfo(d.sourceData, cat);
+    g.selectAll(".node-circle").classed("selected", false);
+    d3.select(event.currentTarget).select(".node-circle").classed("selected", true);
+  });
+
+  nodeG.filter(d => d.isCenter).on("click", (event, d) => {
+    event.stopPropagation();
+    renderOverview();
+  });
+
+  showCategoryInfoWithSources(cat, sources);
+  showDataTypeLegend(sources);
+
+  sim.on("tick", () => {
+    linkLine.attr("x1", d => d.source.x).attr("y1", d => d.source.y)
+            .attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+    nodeG.attr("transform", d => `translate(${d.x},${d.y})`);
+  });
+}
+
+// ============================================================
+// DATA TYPE LEGEND (shown in source-level views)
+// ============================================================
+function legendIconSVG(dataType, color) {
+  // Render a small inline SVG icon for the legend
+  const sz = 16;
+  const s = 4;
+  let inner = '';
+  switch (dataType) {
+    case 'gridded': {
+      // Regular hexagon
+      const c0 = sz / 2, hr = s * 0.9;
+      let hexPts = '';
+      for (let i = 0; i < 6; i++) {
+        const a = Math.PI / 6 + i * Math.PI / 3;
+        hexPts += `${c0 + Math.cos(a) * hr},${c0 + Math.sin(a) * hr} `;
+      }
+      inner = `<polygon points="${hexPts.trim()}" fill="none" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>`;
+      break;
+    }
+    case 'imagery':
+      inner = `<rect x="${sz/2-s}" y="${sz/2-s*0.7}" width="${s*2}" height="${s*1.4}" rx="0.8" fill="none" stroke="white" stroke-width="1.3"/>`;
+      inner += `<circle cx="${sz/2-s*0.4}" cy="${sz/2-s*0.25}" r="${s*0.18}" fill="white"/>`;
+      inner += `<polyline points="${sz/2-s},${sz/2+s*0.7} ${sz/2-s*0.2},${sz/2} ${sz/2+s*0.15},${sz/2+s*0.35} ${sz/2+s*0.5},${sz/2+s*0.05} ${sz/2+s},${sz/2+s*0.7}" fill="none" stroke="white" stroke-width="1"/>`;
+      break;
+    case 'in_situ': {
+      const c = sz / 2, pr = s * 0.85;
+      inner = `<path d="M${c},${c-pr} C${c-pr*0.55},${c-pr} ${c-pr},${c-pr*0.5} ${c-pr},${c-pr*0.1} C${c-pr},${c+pr*0.35} ${c},${c+pr} ${c},${c+pr} C${c},${c+pr} ${c+pr},${c+pr*0.35} ${c+pr},${c-pr*0.1} C${c+pr},${c-pr*0.5} ${c+pr*0.55},${c-pr} ${c},${c-pr} Z" fill="none" stroke="white" stroke-width="1.3"/>`;
+      inner += `<circle cx="${c}" cy="${c-pr*0.2}" r="${pr*0.22}" fill="white"/>`;
+      break;
+    }
+    case 'model': {
+      const c = sz / 2, cs = s * 0.5, pl = s * 0.3;
+      inner = `<rect x="${c-cs}" y="${c-cs}" width="${cs*2}" height="${cs*2}" rx="1" fill="none" stroke="white" stroke-width="1.3"/>`;
+      inner += `<rect x="${c-cs*0.35}" y="${c-cs*0.35}" width="${cs*0.7}" height="${cs*0.7}" fill="none" stroke="white" stroke-width="0.8"/>`;
+      [-cs*0.5, 0, cs*0.5].forEach(p => {
+        inner += `<line x1="${c+p}" y1="${c-cs}" x2="${c+p}" y2="${c-cs-pl}" stroke="white" stroke-width="1"/>`;
+        inner += `<line x1="${c+p}" y1="${c+cs}" x2="${c+p}" y2="${c+cs+pl}" stroke="white" stroke-width="1"/>`;
+        inner += `<line x1="${c-cs}" y1="${c+p}" x2="${c-cs-pl}" y2="${c+p}" stroke="white" stroke-width="1"/>`;
+        inner += `<line x1="${c+cs}" y1="${c+p}" x2="${c+cs+pl}" y2="${c+p}" stroke="white" stroke-width="1"/>`;
+      });
+      break;
+    }
+    case 'vector': {
+      // Folded map with pin
+      const c = sz / 2, ms = s * 0.85;
+      inner = `<path d="M${c-ms},${c+ms*0.15} L${c-ms*0.3},${c-ms*0.3} L${c+ms},${c-ms*0.3} L${c+ms*0.3},${c+ms*0.15} Z" fill="none" stroke="white" stroke-width="1.2" stroke-linejoin="round"/>`;
+      inner += `<line x1="${c-ms*0.35}" y1="${c+ms*0.15}" x2="${c+ms*0.35}" y2="${c-ms*0.3}" stroke="white" stroke-width="0.8"/>`;
+      const px = c-ms*0.15, py = c-ms*0.65;
+      inner += `<path d="M${px},${py-ms*0.3} C${px-ms*0.2},${py-ms*0.3} ${px-ms*0.3},${py-ms*0.15} ${px-ms*0.3},${py} C${px-ms*0.3},${py+ms*0.15} ${px},${py+ms*0.35} ${px},${py+ms*0.35} C${px},${py+ms*0.35} ${px+ms*0.3},${py+ms*0.15} ${px+ms*0.3},${py} C${px+ms*0.3},${py-ms*0.15} ${px+ms*0.2},${py-ms*0.3} ${px},${py-ms*0.3} Z" fill="none" stroke="white" stroke-width="1"/>`;
+      inner += `<circle cx="${px}" cy="${py-ms*0.05}" r="${ms*0.08}" fill="white"/>`;
+      break;
+    }
+    case 'ancillary': {
+      const c = sz / 2, gr = s * 0.3;
+      inner = `<circle cx="${c}" cy="${c}" r="${gr}" fill="none" stroke="white" stroke-width="1.3"/>`;
+      for (let i = 0; i < 6; i++) {
+        const a = i * Math.PI / 3;
+        inner += `<line x1="${c + Math.cos(a)*(gr+0.8)}" y1="${c + Math.sin(a)*(gr+0.8)}" x2="${c + Math.cos(a)*s*0.85}" y2="${c + Math.sin(a)*s*0.85}" stroke="white" stroke-width="1.5" stroke-linecap="round"/>`;
+      }
+      break;
+    }
+  }
+  return `<svg width="${sz}" height="${sz}" style="vertical-align:middle;margin-right:6px"><circle cx="${sz/2}" cy="${sz/2}" r="${sz/2-1}" fill="${color}"/>${inner}</svg>`;
+}
+
+function showDataTypeLegend(sources) {
+  const legend = document.getElementById('legend');
+  // Only show data types present in the current view
+  const presentTypes = new Set((sources || []).map(s => s.data_type).filter(Boolean));
+  const hasDerivation = (sources || []).some(s => s.derives_from);
+  let html = '<h4>Data Types</h4>';
+  Object.entries(DATA_TYPE_COLORS).forEach(([key, color]) => {
+    if (presentTypes.size === 0 || presentTypes.has(key)) {
+      html += `<div class="legend-item">${legendIconSVG(key, color)} ${DATA_TYPE_LABELS[key]}</div>`;
+    }
+  });
+  html += '<h4 style="margin-top:8px">Edge Types</h4>';
+  html += '<div class="legend-item"><div class="legend-line" style="border-top:2.5px solid #2c3e50"></div> Links to category / subgroup</div>';
+  if (hasDerivation) {
+    html += '<div class="legend-item"><div class="legend-line" style="border-top:1.5px dashed #e74c3c"></div> Derived / transformed</div>';
+  }
+  legend.innerHTML = html;
+}
+
+function showOverviewLegend() {
+  const legend = document.getElementById('legend');
+  legend.innerHTML = `
+    <h4>Node Roles</h4>
+    <div class="legend-item"><div class="legend-dot" style="background:#E74C3C"></div> Response Variable (Biodiversity)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#F39C12"></div> Primary Environmental Driver</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1ABC9C"></div> Secondary Environmental Driver</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#95A5A6"></div> Spatial / Temporal Context</div>
+    <h4 style="margin-top:8px">Edge Types</h4>
+    <div class="legend-item"><div class="legend-line" style="border-top:2.5px solid #2c3e50"></div> Directly affects biodiversity</div>
+    <div class="legend-item"><div class="legend-line" style="border-top:1.5px dashed #95a5a6"></div> Influence between environmental categories</div>
+    <div class="legend-item"><div class="legend-line" style="border-top:1.5px solid #7f8c8d;opacity:0.6"></div> Contextual (providing spatial context)</div>`;
+}
+
+// ============================================================
+// INFO PANEL RENDERERS
+// ============================================================
+function showPanelPlaceholder() {
+  document.getElementById("panel-title").textContent = "Data Source Details";
+  document.getElementById("panel-content").innerHTML = `
+    <div class="panel-placeholder">
+      <p style="font-size:28px">&#128269;</p>
+      <p><strong>Click</strong> a node to view metadata.<br><strong>Double-click</strong> to explore its sources.</p>
+    </div>`;
+}
+
+function showSubgroupPanel(cat, groups) {
+  const roleLabels = { response: "Response Variable", primary: "Primary Environmental Driver",
+    secondary: "Secondary Driver", context: "Spatial/Temporal Context" };
+  document.getElementById("panel-title").innerHTML = `<span class="badge" style="background:${cat.color}">${roleLabels[cat.role]}</span> ${cat.label.replace(/\n/g,' ')}`;
+
+  const groupNames = Object.keys(groups);
+
+  let html = `
+    <div class="panel-section">
+      <p>${cat.description}</p>
+    </div>
+    <div class="panel-section">
+      <h3>${groupNames.length} Subgroups (${Object.values(groups).flat().length} sources total)</h3>
+      <p style="font-size:16px;color:#2c3e50">Click a subgroup to explore its data sources</p>
+    </div>`;
+  const panelLighter = d3.color(cat.color).brighter(0.6).formatHex();
+  Object.entries(groups).forEach(([name, srcs]) => {
+    html += `
+    <div class="source-item" onclick="drillDownSubgroup(categories.find(c=>c.id==='${cat.id}'), '${name.replace(/'/g, "\\'")}')"
+         style="border-left:4px solid ${panelLighter}">
+      <div class="source-name" style="font-size:18px">${name}</div>
+      <div class="source-desc">${srcs.length} data sources</div>
+    </div>`;
+  });
+
+  document.getElementById("panel-content").innerHTML = html;
+}
+
+function showSubgroupSourcesPanel(cat, subgroupName, sources) {
+  const sgColor = d3.color(cat.color).brighter(0.6).formatHex();
+  document.getElementById("panel-title").innerHTML = `<span class="badge" style="background:${sgColor}">${subgroupName}</span>`;
+
+  let html = `
+    <div class="panel-section">
+      <h3>${sources.length} Data Sources</h3>
+      <p style="font-size:16px;color:#2c3e50">Click a source below or click its node in the graph</p>
+    </div>`;
+
+  sources.forEach((s, i) => {
+    const shortDesc = s.description ? s.description.replace(/<[^>]*>/g,'').substring(0, 80) + "..." : "";
+    const dtColor = DATA_TYPE_COLORS[s.data_type] || '#999';
+    const dtLabel = DATA_TYPE_LABELS[s.data_type] || s.data_type;
+    const derivesTag = s.derives_from ? ` <span style="font-size:12px;color:#e74c3c">→ derived</span>` : '';
+    html += `
+    <div class="source-item" id="src-item-${i}" onclick="selectSubgroupSource(${i}, '${cat.id}', '${subgroupName.replace(/'/g, "\\\'")}')">
+      <div class="source-name"><span class="badge" style="background:${dtColor};font-size:11px;padding:1px 6px;margin-right:4px">${dtLabel}</span>${s.name}${derivesTag}</div>
+      <div class="source-desc">${shortDesc}</div>
+    </div>`;
+  });
+
+  document.getElementById("panel-content").innerHTML = html;
+}
+
+function selectSubgroupSource(idx, catId, subgroupName) {
+  const sources = filteredSources().filter(s => s.category_id === catId && s.subgroup === subgroupName);
+  const src = sources[idx];
+  const cat = categories.find(c => c.id === catId);
+  selectedSource = src;
+
+  document.querySelectorAll(".source-item").forEach(el => el.classList.remove("active"));
+  document.getElementById(`src-item-${idx}`).classList.add("active");
+
+  g.selectAll(".node-circle").classed("selected", false);
+  g.selectAll(".node-group").each(function(d) {
+    if (d.sourceData && d.sourceData.name === src.name) {
+      d3.select(this).select(".node-circle").classed("selected", true);
+    }
+  });
+
+  loadAndShowTex(src, cat);
+}
+
+function showCategoryInfoWithSources(cat, sources) {
+  const roleLabels = { response: "Response Variable", primary: "Primary Environmental Driver",
+    secondary: "Secondary Driver", context: "Spatial/Temporal Context" };
+  document.getElementById("panel-title").innerHTML = `<span class="badge" style="background:${cat.color}">${roleLabels[cat.role]}</span> ${cat.label.replace(/\n/g,' ')}`;
+
+  let html = `
+    <div class="panel-section">
+      <p>${cat.description}</p>
+    </div>
+    <div class="panel-section">
+      <h3>${sources.length} Data Sources</h3>
+      <p style="font-size:16px;color:#2c3e50">Click a source below or click its node in the graph</p>
+    </div>`;
+
+  sources.forEach((s, i) => {
+    const shortDesc = s.description ? s.description.replace(/<[^>]*>/g,'').substring(0, 80) + "..." : "";
+    const dtColor = DATA_TYPE_COLORS[s.data_type] || '#999';
+    const dtLabel = DATA_TYPE_LABELS[s.data_type] || s.data_type;
+    const derivesTag = s.derives_from ? ` <span style="font-size:12px;color:#e74c3c">→ derived</span>` : '';
+    html += `
+    <div class="source-item" id="src-item-${i}" onclick="selectSourceFromList(${i}, '${cat.id}')">
+      <div class="source-name"><span class="badge" style="background:${dtColor};font-size:11px;padding:1px 6px;margin-right:4px">${dtLabel}</span>${s.name}${derivesTag}</div>
+      <div class="source-desc">${shortDesc}</div>
+    </div>`;
+  });
+
+  document.getElementById("panel-content").innerHTML = html;
+}
+
+function selectSourceFromList(idx, catId) {
+  const sources = filteredSources().filter(s => s.category_id === catId);
+  const src = sources[idx];
+  const cat = categories.find(c => c.id === catId);
+  selectedSource = src;
+
+  // Highlight in list
+  document.querySelectorAll(".source-item").forEach(el => el.classList.remove("active"));
+  document.getElementById(`src-item-${idx}`).classList.add("active");
+
+  // Highlight in graph
+  g.selectAll(".node-circle").classed("selected", false);
+  g.selectAll(".node-group").each(function(d) {
+    if (d.sourceData && d.sourceData.name === src.name) {
+      d3.select(this).select(".node-circle").classed("selected", true);
+    }
+  });
+
+  // Load and show full tex content
+  loadAndShowTex(src, cat);
+}
+
+function showSourceInfo(src, cat) {
+  // When clicking a source node in the graph, also load full tex
+  loadAndShowTex(src, cat);
+}
+
+// ============================================================
+// TEX FILE LOADING & PARSING
+// ============================================================
+
+// Replicate Python's sanitize_filename: remove special chars, replace spaces with _
+function sanitizeFilename(name) {
+  // Remove characters that are not word chars, whitespace, or hyphens
+  let fn = name.replace(/[^\w\s-]/g, '');
+  // Replace whitespace with underscores
+  fn = fn.replace(/[\s]+/g, '_');
+  return fn.substring(0, 100);
+}
+
+// Special case mapping for manually-created tex files
+const TEX_NAME_OVERRIDES = {
+  "Southern Ocean Continuous Plankton Recorder": "SO-CPR"
+};
+
+function getTexFilename(sourceName) {
+  if (TEX_NAME_OVERRIDES[sourceName]) {
+    return TEX_NAME_OVERRIDES[sourceName] + ".tex";
+  }
+  return sanitizeFilename(sourceName) + ".tex";
+}
+
+function loadAndShowTex(src, cat) {
+  const texFile = getTexFilename(src.name);
+  document.getElementById("panel-title").innerHTML =
+    `<span class="badge" style="background:${cat.color}">${cat.label.replace(/\n/g,' ')}</span>`;
+  document.getElementById("panel-content").innerHTML =
+    `<div class="panel-placeholder"><p>Loading ${texFile}...</p></div>`;
+
+  fetch(texFile)
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(tex => {
+      const html = parseTexToHTML(tex, src, cat);
+      document.getElementById("panel-content").innerHTML = html;
+    })
+    .catch(err => {
+      console.warn("Could not load tex file:", texFile, err);
+      // Fallback: show JSON-based brief info
+      showSourceInfoFallback(src, cat);
+    });
+}
+
+let _sectionCounter = 0;
+
+function parseTexToHTML(tex, src, cat) {
+  let html = '';
+  _sectionCounter = 0;
+
+  // Extract title from \title{...}
+  const titleMatch = tex.match(/\\title\{[^}]*\\\\\s*([^}]+)\}/);
+  const title = titleMatch ? titleMatch[1].replace(/\\_/g, '_').trim() : src.name;
+  html += `<div class="panel-section" style="border-bottom:3px solid ${cat.color}">
+    <h3 style="color:${cat.color}; font-size:22px; text-transform:none">${title}</h3></div>`;
+
+  // Split tex into sections
+  const sectionRegex = /\\section\*?\{([^}]+)\}/g;
+  const sectionPositions = [];
+  let m;
+  while ((m = sectionRegex.exec(tex)) !== null) {
+    sectionPositions.push({ title: m[1], start: m.index + m[0].length });
+  }
+
+  for (let i = 0; i < sectionPositions.length; i++) {
+    const sec = sectionPositions[i];
+    const end = (i + 1 < sectionPositions.length) ? sectionPositions[i + 1].start : tex.length;
+    let body = tex.substring(sec.start, end);
+
+    // Also extract subsections
+    const subsections = [];
+    const subRegex = /\\subsection\{([^}]+)\}/g;
+    let sm;
+    while ((sm = subRegex.exec(body)) !== null) {
+      subsections.push({ title: sm[1], start: sm.index + sm[0].length });
+    }
+
+    const sectionTitle = cleanLatex(sec.title);
+    const secId = `sec_${_sectionCounter++}`;
+
+    // Collapsible header
+    html += `<div class="section-header" onclick="toggleSection('${secId}')">
+      <span class="section-toggle" id="${secId}_toggle">&#9654;</span>
+      <h3>${sectionTitle}</h3>
+    </div>`;
+    html += `<div class="section-body collapsed" id="${secId}_body">`;
+
+    if (subsections.length > 0) {
+      // Render content before first subsection
+      const preContent = body.substring(0, subsections[0].start - subsections[0].title.length - 14);
+      if (preContent.trim()) html += renderLatexBody(preContent);
+
+      for (let j = 0; j < subsections.length; j++) {
+        const sub = subsections[j];
+        const subEnd = (j + 1 < subsections.length) ? subsections[j + 1].start - subsections[j + 1].title.length - 14 : body.length;
+        const subBody = body.substring(sub.start, subEnd);
+        html += `<div style="margin-top:8px"><strong style="font-size:17px;color:#34495e">${cleanLatex(sub.title)}</strong></div>`;
+        html += renderLatexBody(subBody);
+      }
+    } else {
+      html += renderLatexBody(body);
+    }
+    html += `</div>`;
+  }
+
+  // Navigation buttons
+  html += `<div class="panel-section" style="text-align:center; padding:16px">
+    <span class="back-btn" onclick="drillDown(categories.find(c=>c.id==='${cat.id}'))">&#8592; Back to Source List</span>
+    <span class="back-btn" onclick="renderOverview()" style="background:#7f8c8d">&#8592; All Categories</span>
+  </div>`;
+
+  return html;
+}
+
+function toggleSection(secId) {
+  const body = document.getElementById(secId + '_body');
+  const toggle = document.getElementById(secId + '_toggle');
+  if (body.classList.contains('collapsed')) {
+    body.classList.remove('collapsed');
+    toggle.classList.add('open');
+  } else {
+    body.classList.add('collapsed');
+    toggle.classList.remove('open');
+  }
+}
+
+function renderLatexBody(text) {
+  // Check for itemize environment
+  const hasItemize = text.includes('\\begin{itemize}');
+  if (hasItemize) {
+    return renderItemize(text);
+  }
+  // Plain text paragraph
+  let clean = cleanLatex(text).trim();
+  if (!clean) return '';
+  // Split into paragraphs on double newline
+  return clean.split(/\n\n+/).filter(p => p.trim())
+    .map(p => `<p style="font-size:17px;color:#1a1a1a;line-height:1.6;margin:6px 0">${p.trim()}</p>`).join('');
+}
+
+function renderItemize(text) {
+  // Extract items
+  const items = text.split(/\\item\s+/).slice(1); // skip before first \item
+  if (items.length === 0) return '';
+  let html = '<ul style="font-size:17px;color:#1a1a1a;line-height:1.6;padding-left:16px;margin:4px 0">';
+  for (let item of items) {
+    // Handle nested itemize
+    if (item.includes('\\begin{itemize}')) {
+      const parts = item.split('\\begin{itemize}');
+      const mainText = cleanLatex(parts[0]).trim();
+      const nested = parts[1] ? parts[1].split('\\end{itemize}')[0] : '';
+      html += `<li>${mainText}`;
+      if (nested) {
+        html += renderItemize('\\item ' + nested.split(/\\item\s+/).slice(1).join('\\item '));
+      }
+      html += `</li>`;
+    } else {
+      let cleaned = item.split('\\end{itemize}')[0]; // remove trailing end
+      cleaned = cleanLatex(cleaned).trim();
+      if (cleaned) html += `<li>${cleaned}</li>`;
+    }
+  }
+  html += '</ul>';
+  return html;
+}
+
+function cleanLatex(text) {
+  if (!text) return '';
+  let t = text;
+  // Remove environments
+  t = t.replace(/\\begin\{[^}]+\}(\[[^\]]*\])?/g, '');
+  t = t.replace(/\\end\{[^}]+\}/g, '');
+  // \textbf{...} → <strong>...</strong>
+  t = t.replace(/\\textbf\{([^}]+)\}/g, '<strong>$1</strong>');
+  // \textit{...} → <em>...</em>
+  t = t.replace(/\\textit\{([^}]+)\}/g, '<em>$1</em>');
+  // \emph{...} → <em>...</em>
+  t = t.replace(/\\emph\{([^}]+)\}/g, '<em>$1</em>');
+  // \href{url}{text} → <a>
+  t = t.replace(/\\href\{([^}]+)\}\{([^}]+)\}/g, '<a href="$1" target="_blank" style="color:#3498db;font-size:15px;word-break:break-all">$2</a>');
+  // Escaped LaTeX chars
+  t = t.replace(/\\_/g, '_');
+  t = t.replace(/\\&/g, '&');
+  t = t.replace(/\\%/g, '%');
+  t = t.replace(/\\\$/g, '$');
+  t = t.replace(/\\#/g, '#');
+  t = t.replace(/\\textasciitilde\{\}/g, '~');
+  t = t.replace(/\\\^\{\}/g, '^');
+  t = t.replace(/\\textbackslash\{\}/g, '\\');
+  // Math mode: $...$
+  t = t.replace(/\$([^$]+)\$/g, '$1');
+  // \sim
+  t = t.replace(/\\sim/g, '~');
+  t = t.replace(/\\rightarrow/g, '→');
+  t = t.replace(/\\times/g, '×');
+  // Remove remaining commands like \maketitle, \section, \documentclass, etc.
+  t = t.replace(/\\(maketitle|documentclass|usepackage|definecolor|title|author|date|section|subsection|subsubsection)\*?(\[[^\]]*\])?\{[^}]*\}/g, '');
+  t = t.replace(/\\(maketitle|clearpage|newpage|par|noindent|\\)/g, ' ');
+  // Remove any leftover \command
+  t = t.replace(/\\[a-zA-Z]+\{?\}?/g, '');
+  // Clean up whitespace
+  t = t.replace(/[ \t]+/g, ' ');
+  return t.trim();
+}
+
+function showSourceInfoFallback(src, cat) {
+  // Fallback when tex file not found — show brief JSON info
+  const cleanDesc = src.description ? src.description.replace(/<[^>]*>/g,'').substring(0, 800) : "No description available.";
+  document.getElementById("panel-title").innerHTML = `<span class="badge" style="background:${cat.color}">${cat.label.replace(/\n/g,' ')}</span>`;
+  let html = `
+    <div class="panel-section">
+      <h3>${src.name}</h3>
+      <p style="font-size:16px;color:#c0392b">LaTeX documentation not found. Showing basic metadata.</p>
+      <p style="margin-top:6px">${cleanDesc}${src.description && src.description.length > 800 ? '...' : ''}</p>
+    </div>
+    <div class="panel-section">
+      <h3>Metadata</h3>
+      <p><span class="label">Category:</span> <span class="value">${src.category}</span></p>
+      <p><span class="label">License:</span> <span class="value">${src.license || 'N/A'}</span></p>
+    </div>`;
+  if (src.doc_url && src.doc_url !== 'null' && src.doc_url !== 'N/A') {
+    html += `<div class="panel-section"><h3>Documentation</h3><a href="${src.doc_url}" target="_blank">${src.doc_url}</a></div>`;
+  }
+  html += `<div class="panel-section" style="text-align:center; padding:16px">
+    <span class="back-btn" onclick="drillDown(categories.find(c=>c.id==='${cat.id}'))">&#8592; Back to Source List</span>
+    <span class="back-btn" onclick="renderOverview()" style="background:#7f8c8d">&#8592; All Categories</span>
+  </div>`;
+  document.getElementById("panel-content").innerHTML = html;
+}
+
+// ============================================================
+// LOAD DATA & INIT
+// ============================================================
+fetch("blueant_all_sources.json?v=" + Date.now())
+  .then(r => r.json())
+  .then(data => {
+    allSources = data;
+    updateCategoryCounts();
+    updateFilterBtnCounts();
+    renderOverview();
+  })
+  .catch(err => {
+    console.warn("Could not load blueant_all_sources.json, using empty source list:", err);
+    allSources = [];
+    updateCategoryCounts();
+    renderOverview();
+  });
+
+// Click on blank area → deselect
+svg.on("click", () => {
+  if (currentView === "overview") showPanelPlaceholder();
+});
+
+// Handle window resize
+window.addEventListener("resize", () => {
+  if (currentView === "overview") renderOverview();
+});
+</script>
+</body>
+</html>

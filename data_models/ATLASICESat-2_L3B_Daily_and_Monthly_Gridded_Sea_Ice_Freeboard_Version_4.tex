@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ ATLAS/ICESat-2 L3B Daily and Monthly Gridded Sea Ice Freeboard, Version 4}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} ATL20\_V4
+    \item \textbf{Version:} 4
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} ATLAS/ICESat-2 L3B Daily and Monthly Gridded Sea Ice Freeboard, Version 4
+    \item \textbf{Provider:} NSIDC DAAC / NASA
+    \item \textbf{DOI:} \href{https://doi.org/10.5067/ATLAS/ATL20.004}{10.5067/ATLAS/ATL20.004}
+    \item \textbf{License:} Citation required
+    \item \textbf{Authentication:} NASA Earthdata login required
+    \item \textbf{Citation:} Petty, A.A. et al. (2023) ATLAS/ICESat-2 L3B Daily and Monthly Gridded Sea Ice Freeboard, V4. NSIDC DAAC.
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+ATL20 provides daily and monthly gridded sea ice freeboard estimates derived from along-track measurements in the ATL10 product. The ATLAS laser altimeter on ICESat-2 measures the height of the sea ice surface above local sea level (freeboard), which is a key input for estimating sea ice thickness.
+\subsection{Method}
+Along-track freeboard segments from ATL10 are aggregated into 25 km grid cells. Daily and monthly composites are computed with associated statistics (mean, standard deviation, number of observations per cell).
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} October 2018 (ICESat-2 launch)
+    \item \textbf{Temporal Resolution:} Daily and monthly composites
+    \item \textbf{Update Frequency:} Periodic reprocessing
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Arctic and Antarctic
+    \item \textbf{Spatial Resolution:} 25 km
+    \item \textbf{Projection:} SSM/I Polar Stereographic
+    \item \textbf{Latitude Limit:} Poleward of $\sim$60\textdegree
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} HDF5
+    \item \textbf{Key Variables:} freeboard\_mean, freeboard\_stdev, freeboard\_count (daily \& monthly groups)
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item High-precision laser altimetry (cm-level accuracy)
+    \item Consistent polar coverage from a single sensor
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Cloud/weather:} Laser altimeter affected by thick cloud
+    \item \textbf{Lead detection:} Freeboard accuracy depends on correct identification of sea surface tie points
+    \item \textbf{Seasonal gaps:} No data during polar night months with insufficient laser returns
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Along-track source:} ATL10 (ICESat-2 L3A Sea Ice Freeboard)
+    \item \textbf{Successor:} ATL20 Version 5
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source:} \href{https://cmr.earthdata.nasa.gov/virtual-directory/collections/C2753295020-NSIDC_CPRD/temporal}{NASA Earthdata}
+    \item \textbf{Documentation:} \href{https://nsidc.org/data/atl20/versions/4}{NSIDC ATL20 V4}
+    \item \textbf{Download Method:} BlueAnt R package (Earthdata credentials required)
+\end{itemize}
+
+\end{document}

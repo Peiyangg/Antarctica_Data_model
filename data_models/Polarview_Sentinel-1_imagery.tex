@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ Polarview Sentinel-1 imagery}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} Polarview\_Sentinel-1
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} Polarview Sentinel-1 Imagery
+    \item \textbf{Provider:} Polarview / ESA Copernicus Programme
+    \item \textbf{License:} Citation required
+\end{itemize}
+
+\section{Description}
+\subsection{Summary}
+Synthetic Aperture Radar (SAR) imagery from the ESA Sentinel-1 constellation, distributed via the Polarview Antarctic sea ice information service. SAR imagery is cloud-independent and provides high-resolution views of sea ice structure, leads, icebergs, and ice edge position.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} 2014 (Sentinel-1A launch)
+    \item \textbf{End Date:} Present
+    \item \textbf{Temporal Resolution:} Variable (depends on satellite overpass)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Antarctic and sub-Antarctic
+    \item \textbf{Spatial Resolution:} Variable (typically 40 m in Extra Wide swath mode)
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Format:} GeoTIFF imagery
+    \item \textbf{Sensor:} C-band SAR (5.4 GHz)
+\end{itemize}
+
+\section{Data Quality}
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item Cloud-independent; works during polar night
+    \item High spatial resolution for detailed ice structure analysis
+\end{itemize}
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Swath coverage:} Not continuous; coverage depends on satellite orbit
+    \item \textbf{Interpretation:} SAR backscatter requires expert interpretation for ice type classification
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Documentation:} \href{https://www.polarview.aq/}{Polarview}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

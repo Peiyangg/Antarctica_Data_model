@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ WAVERYS Global Ocean Waves Reanalysis}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} WAVERYS\textbackslash{}_Global\textbackslash{}_Ocean\textbackslash{}_Waves\textbackslash{}_Reanalysis
+    \item \textbf{BlueAnt Category:} ALTIMETRY
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} WAVERYS Global Ocean Waves Reanalysis
+    \item \textbf{License:} See http://marine.copernicus.eu/services-portfolio/service-commitments-and-licence/
+    \item \textbf{Authentication:} Copernicus Marine login required, see http://marine.copernicus.eu/services-portfolio/register-now/
+\end{itemize}
+
+\section{Description}
+Global wave reanalysis describing past sea states since years 1993. This product also bears the name of WAVERYS within the GLO-HR MFC. for correspondence to other global multi-year products like GLORYS. BIORYS. etc. The core of WAVERYS is based on the MFWAM model. a third generation wave model that calculates the wave spectrum. i.e. the distribution of sea state energy in frequency and direction on a 1/5 degree irregular grid. Average wave quantities derived from this wave spectrum. such as the SWH (significant wave height) or the average wave period. are delivered on a regular 1/5 degree grid with a 3h time step. The wave spectrum is discretized into 30 frequencies obtained from a geometric sequence of first member 0.035 Hz and a reason 7.5. WAVERYS takes into account oceanic currents from the GLORYS12 physical ocean reanalysis and assimilates significant wave height observed from historical altimetry missions and directional wave spectra from Sentinel 1 SAR from 2017 onwards.
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{None}{None...}
+    \item \textbf{Documentation URL:} \href{https://data.marine.copernicus.eu/product/GLOBAL_MULTIYEAR_WAV_001_032/description}{https://data.marine.copernicus.eu/product/GLOBAL\textbackslash{}_MULTIYEAR\textbackslash{}_W...}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\section{Citation}
+In case of any publication, the Licensee will ensure credit the Copernicus Marine Service and cite the DOIs links guaranteeing the traceability of the scientific studies and experiments, in the following manner: "This study has been conducted using E.U. Copernicus Marine Service Information; https://doi.org/10.48670/moi-00022
+
+\section{Notes}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Postprocessing Required:} No
+    \item This is a metadata-only documentation. Download data via BlueAnt to inspect full structure.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,137 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ SCAR RAATD data standardised}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} SCAR\_EGBAMM\_RAATD\_2018\_Standardised
+    \item \textbf{Version:} 1 (2020)
+    \item \textbf{BlueAnt Category:} BIOLOGICAL
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} SCAR RAATD Data Standardised
+    \item \textbf{Provider:} Australian Antarctic Data Centre (AADC) / SCAR Expert Groups on Birds and Marine Mammals (EG-BAMM) and Antarctic Biodiversity Informatics (EG-ABI)
+    \item \textbf{DOI:} \href{https://doi.org/10.1038/s41597-020-0406-x}{10.1038/s41597-020-0406-x}
+    \item \textbf{License:} CC-BY 4.0
+    \item \textbf{Citation:} Ropert-Coudert, Y., Van de Putte, A.P., Reisinger, R.R. et al. (2020) The retrospective analysis of Antarctic tracking data project. \textit{Scientific Data}, 7, 94.
+    \item \textbf{Contact:} SCAR EG-BAMM / Australian Antarctic Data Centre
+\end{itemize}
+
+\section{Description}
+
+\subsection{Summary}
+The Retrospective Analysis of Antarctic Tracking Data (RAATD) is a SCAR project that consolidated tracking data for multiple species of Antarctic meso- and top-predators to identify Areas of Ecological Significance. This ``standardised'' version contains position estimates as provided by the original data collectors (generally raw Argos or GPS locations, or estimated GLS locations). Data have been converted to a common format and quality-checked, but have \textbf{not} been further filtered or interpolated.
+
+\subsection{Collection Method}
+Original tracking data collected via satellite-linked tags deployed on animals at breeding colonies across the Southern Ocean. Tag types include Argos Platform Transmitter Terminals (PTTs), GPS loggers, and Global Location Sensors (GLS/geolocators). Data contributed by over 70 researchers from 10 countries.
+
+\subsection{Quality Control (Track Trimming)}
+Periods at the start or end of deployments were identified and discarded where location data did not represent at-sea movement:
+\begin{itemize}[leftmargin=*]
+    \item Tags turned on before deployment on animals
+    \item Animals remaining at deployment site (e.g. breeding colony) at start/end of deployment
+    \item Marked deterioration in location frequency/quality near track ends
+\end{itemize}
+Visual identification based on maps plus distance-from-colony-vs-time plots. Flagged via the \texttt{location\_to\_keep} column (1 = keep, 0 = discard). Trimming code at \url{https://github.com/SCAR/RAATD}.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Start Date:} 1991
+    \item \textbf{End Date:} 2016
+    \item \textbf{Span:} 25 years
+    \item \textbf{Peak Period:} 2007--2014 (highest data density)
+    \item \textbf{Update Frequency:} Static (project stopped seeking new inputs in 2016)
+    \item \textbf{Seasonal Bias:} Breeding season over-represented for some species
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Region:} Southern Ocean, circumpolar, south of 45\textdegree S
+    \item \textbf{Coordinate System:} WGS84 (latitude/longitude)
+    \item \textbf{Spatial Resolution:} Irregular (raw tag positions at native sampling rates)
+\end{itemize}
+
+\section{Data Structure}
+
+\subsection{Format}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Species data:} 17 CSV files (one per species) containing raw position data
+    \item \textbf{Metadata file:} Single CSV describing all deployments across all species
+\end{itemize}
+
+\subsection{Species Coverage (17 species)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Penguins (5):} Ad\'elie, emperor, king, macaroni, royal
+    \item \textbf{Petrels (2):} Antarctic petrel, white-chinned petrel
+    \item \textbf{Albatrosses (5):} Black-browed, grey-headed, light-mantled, sooty, wandering
+    \item \textbf{Marine Mammals (5):} Humpback whale, Antarctic fur seal, southern elephant seal, crabeater seal, Weddell seal
+\end{itemize}
+
+\subsection{Key Columns (Species CSV)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Identifiers:} individual\_id, species
+    \item \textbf{Temporal:} date (native tag sampling times, irregular intervals)
+    \item \textbf{Spatial:} longitude, latitude (raw positions from Argos/GPS/GLS)
+    \item \textbf{Quality flag:} location\_to\_keep (1 = keep, 0 = discard based on track trimming)
+    \item \textbf{Argos quality:} lc (Argos location class, where applicable)
+\end{itemize}
+
+\section{Sampling Effort and Data Volume}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Total Individuals:} 4,060
+    \item \textbf{Total At-sea Locations:} $>$2.9 million
+    \item \textbf{Contributing Countries:} 10
+    \item \textbf{Data Contributors:} $>$70 researchers
+\end{itemize}
+
+\section{Data Quality}
+
+\subsection{Strengths}
+\begin{itemize}[leftmargin=*]
+    \item Retains original position data without model-imposed assumptions
+    \item Enables users to apply their own filtering methods
+    \item Quality flags allow flexible inclusion/exclusion of marginal data
+    \item Darwin Core compliant; available via GBIF and OBIS
+\end{itemize}
+
+\subsection{Known Issues}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Argos error:} Raw Argos positions have variable accuracy (class 3: $<$250m to class B: $>$10km)
+    \item \textbf{GLS precision:} Geolocator positions have inherently low precision ($\sim$185 km latitude, $\sim$50 km longitude)
+    \item \textbf{Irregular sampling:} Tag-dependent sampling intervals (seconds to hours)
+    \item \textbf{Temporal bias:} Most data from 2007--2014; sparse coverage in 1990s
+    \item \textbf{Spatial bias:} Uneven colony coverage across the circumpolar range
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Filtered version:} SSM-processed positions at regular 6-hour intervals (see SCAR\_RAATD\_data\_filtered)
+    \item \textbf{Model outputs:} Habitat selectivity maps and Areas of Ecological Significance (see SCAR\_RAATD\_model\_outputs)
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Primary URL:} \href{https://data.aad.gov.au/metadata/records/SCAR_EGBAMM_RAATD_2018_Standardised}{AADC Portal}
+    \item \textbf{Alternative URLs:}
+    \begin{itemize}
+        \item \href{https://zenodo.org/record/3722948}{Zenodo}
+        \item \href{https://www.gbif.org}{GBIF} (Darwin Core compliant)
+        \item \href{https://obis.org}{OBIS} (OBIS-ENV format)
+    \end{itemize}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

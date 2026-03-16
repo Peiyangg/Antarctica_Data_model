@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ CERSAT SSM/I sea ice concentration supporting files}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} CERSAT\_SSMI\_support
+    \item \textbf{BlueAnt Category:} SEAICE
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} CERSAT SSM/I Sea Ice Concentration Supporting Files
+    \item \textbf{Provider:} CERSAT / IFREMER
+    \item \textbf{License:} Unknown (cite parent dataset)
+\end{itemize}
+
+\section{Description}
+Grid definition and coordinate files for the CERSAT SSM/I sea ice concentration product. Required for georeferencing the CERSAT daily and monthly sea ice concentration HDF files.
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Contents:} Grid coordinates (latitude/longitude), land masks
+    \item \textbf{Projection:} CERSAT 12.5 km polar stereographic grid
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Parent dataset:} CERSAT SSM/I daily and monthly sea ice concentration
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{ftp://ftp.ifremer.fr/ifremer/cersat/products/gridded/psi-concentration/data/}{CERSAT FTP}
+    \item \textbf{Documentation:} \href{http://cersat.ifremer.fr/data/tools-and-services/quicklooks/sea-ice/ssm-i-sea-ice-concentration-maps}{CERSAT Quicklooks}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\end{document}

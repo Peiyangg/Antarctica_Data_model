@@ -1,0 +1,272 @@
+{
+  "title": "Knowledge Graph: Data Integration for Southern Ocean Biodiversity Analysis",
+  "description": "Network showing how different data categories link for multi-source biodiversity analysis",
+  "nodes": [
+    {
+      "id": "biological",
+      "name": "Biological Data",
+      "sources": 6,
+      "category": "response_variable",
+      "color": "#E74C3C",
+      "examples": ["SO-CPR zooplankton", "RAATD animal tracking", "Myctobase"],
+      "role": "What we're studying - biodiversity patterns and distributions"
+    },
+    {
+      "id": "sea_ice",
+      "name": "Sea Ice Observations",
+      "sources": 20,
+      "category": "primary_driver",
+      "color": "#3498DB",
+      "examples": ["NSIDC sea ice concentration", "Ice extent/phenology", "Landfast ice"],
+      "role": "Critical habitat for ice-dependent species"
+    },
+    {
+      "id": "sst",
+      "name": "Sea Surface Temperature",
+      "sources": 10,
+      "category": "primary_driver",
+      "color": "#E67E22",
+      "examples": ["NOAA SST", "OSTIA", "Reynolds OI SST"],
+      "role": "Thermal tolerance and species distribution control"
+    },
+    {
+      "id": "ocean_color",
+      "name": "Ocean Color (Chlorophyll-a)",
+      "sources": 11,
+      "category": "primary_driver",
+      "color": "#2ECC71",
+      "examples": ["MODIS chl-a", "VIIRS", "SeaWiFS"],
+      "role": "Primary production - base of food web"
+    },
+    {
+      "id": "oceanographic",
+      "name": "Oceanographic Data",
+      "sources": 9,
+      "category": "primary_driver",
+      "color": "#9B59B6",
+      "examples": ["Argo floats", "SSH", "Currents"],
+      "role": "Physical transport and connectivity"
+    },
+    {
+      "id": "altimetry",
+      "name": "Altimetry",
+      "sources": 7,
+      "category": "secondary_driver",
+      "color": "#1ABC9C",
+      "examples": ["Satellite altimetry", "Sea surface height"],
+      "role": "Ocean circulation and eddy detection"
+    },
+    {
+      "id": "meteorological",
+      "name": "Meteorological Data",
+      "sources": 1,
+      "category": "secondary_driver",
+      "color": "#95A5A6",
+      "examples": ["AMPS grib files", "Wind", "Air temperature"],
+      "role": "Atmospheric forcing on ocean and ice"
+    },
+    {
+      "id": "bathymetry",
+      "name": "Topography/Bathymetry",
+      "sources": 31,
+      "category": "spatial_context",
+      "color": "#34495E",
+      "examples": ["GEBCO", "Bedmap2", "ETOPO"],
+      "role": "Static spatial framework - habitat structure"
+    },
+    {
+      "id": "reanalysis",
+      "name": "Reanalysis Products",
+      "sources": 3,
+      "category": "temporal_context",
+      "color": "#7F8C8D",
+      "examples": ["NCEP", "ERA-Interim"],
+      "role": "Gap-filling and long-term baseline"
+    },
+    {
+      "id": "sdm",
+      "name": "SDM Environmental Layers",
+      "sources": 1,
+      "category": "modeling_framework",
+      "color": "#D35400",
+      "examples": ["Pre-processed predictors"],
+      "role": "Integrated environmental predictors for species distribution models"
+    }
+  ],
+  "edges": [
+    {
+      "source": "sea_ice",
+      "target": "biological",
+      "type": "primary",
+      "relationship": "Habitat control",
+      "description": "Sea ice extent/concentration controls distribution of ice-dependent species (krill, penguins, seals)",
+      "linkage_method": "Spatial-temporal matching",
+      "example_analysis": "Correlate SO-CPR krill abundance with sea ice retreat timing"
+    },
+    {
+      "source": "sst",
+      "target": "biological",
+      "type": "primary",
+      "relationship": "Thermal tolerance",
+      "description": "Temperature controls species distribution through thermal tolerance limits and metabolic rates",
+      "linkage_method": "Extract SST at biological observation points",
+      "example_analysis": "Model zooplankton species distributions along SST gradients"
+    },
+    {
+      "source": "ocean_color",
+      "target": "biological",
+      "type": "primary",
+      "relationship": "Food web (bottom-up)",
+      "description": "Phytoplankton (chl-a) drives zooplankton abundance through food availability",
+      "linkage_method": "Time-lag correlation (2-4 week lag)",
+      "example_analysis": "Compare SO-CPR phytoplankton color index with satellite chl-a"
+    },
+    {
+      "source": "oceanographic",
+      "target": "biological",
+      "type": "primary",
+      "relationship": "Transport & connectivity",
+      "description": "Ocean currents transport larvae/plankton and create frontal aggregation zones",
+      "linkage_method": "Trajectory modeling, frontal detection",
+      "example_analysis": "Track zooplankton dispersal along ACC currents"
+    },
+    {
+      "source": "bathymetry",
+      "target": "biological",
+      "type": "contextual",
+      "relationship": "Habitat structure",
+      "description": "Depth and topographic features define habitat types (shelf vs slope vs deep)",
+      "linkage_method": "Spatial classification by depth zones",
+      "example_analysis": "Classify species by preferred depth and topographic features"
+    },
+    {
+      "source": "reanalysis",
+      "target": "biological",
+      "type": "contextual",
+      "relationship": "Gap-filling & validation",
+      "description": "Provide long-term baseline and fill gaps in observational data",
+      "linkage_method": "Temporal infilling, climatological context",
+      "example_analysis": "Extend sparse biological observations using environmental reanalysis"
+    },
+    {
+      "source": "sdm",
+      "target": "biological",
+      "type": "contextual",
+      "relationship": "Integrated predictors",
+      "description": "Pre-processed environmental layers for species distribution modeling",
+      "linkage_method": "Machine learning, correlative SDMs",
+      "example_analysis": "Predict species distributions from multi-variable environmental niche"
+    },
+    {
+      "source": "sst",
+      "target": "sea_ice",
+      "type": "secondary",
+      "relationship": "Energy balance",
+      "description": "SST controls ice formation/melt through ocean-ice heat exchange",
+      "linkage_method": "Co-location, threshold analysis",
+      "example_analysis": "Validate ice models with SST-ice extent relationships"
+    },
+    {
+      "source": "sst",
+      "target": "ocean_color",
+      "type": "secondary",
+      "relationship": "Physical-biological coupling",
+      "description": "SST gradients (fronts) create chl-a accumulation zones",
+      "linkage_method": "Front detection, gradient analysis",
+      "example_analysis": "Multi-sensor ocean state (physical + biological)"
+    },
+    {
+      "source": "meteorological",
+      "target": "sea_ice",
+      "type": "secondary",
+      "relationship": "Atmospheric forcing",
+      "description": "Wind and air temperature drive ice dynamics",
+      "linkage_method": "Temporal correlation, forcing analysis",
+      "example_analysis": "Attribute sea ice variability to atmospheric drivers"
+    },
+    {
+      "source": "meteorological",
+      "target": "ocean_color",
+      "type": "secondary",
+      "relationship": "Wind-driven mixing",
+      "description": "Wind stress causes upwelling and nutrient supply for blooms",
+      "linkage_method": "Event-based analysis",
+      "example_analysis": "Link wind events to phytoplankton bloom initiation"
+    },
+    {
+      "source": "altimetry",
+      "target": "oceanographic",
+      "type": "secondary",
+      "relationship": "Current mapping",
+      "description": "SSH from altimetry maps geostrophic currents",
+      "linkage_method": "Geostrophic calculation",
+      "example_analysis": "Combine satellite SSH with Argo profiles for 3D ocean state"
+    },
+    {
+      "source": "altimetry",
+      "target": "sst",
+      "type": "secondary",
+      "relationship": "Front detection",
+      "description": "SSH and SST jointly identify ocean fronts and eddies",
+      "linkage_method": "Multi-sensor gradient detection",
+      "example_analysis": "Track mesoscale eddies across multiple variables"
+    },
+    {
+      "source": "bathymetry",
+      "target": "sea_ice",
+      "type": "contextual",
+      "relationship": "Polynya locations",
+      "description": "Bathymetric features control polynya formation through tidal mixing",
+      "linkage_method": "Static spatial reference",
+      "example_analysis": "Identify bathymetric controls on coastal polynyas"
+    },
+    {
+      "source": "bathymetry",
+      "target": "oceanographic",
+      "type": "contextual",
+      "relationship": "Topographic steering",
+      "description": "Seafloor topography steers currents and creates upwelling zones",
+      "linkage_method": "Geostrophic constraint",
+      "example_analysis": "Model current flow over topographic features"
+    }
+  ],
+  "analysis_examples": {
+    "krill_habitat_model": {
+      "objective": "Predict Antarctic krill distribution",
+      "primary_data": ["biological (SO-CPR krill observations)"],
+      "supporting_data": ["sea_ice (habitat)", "sst (temperature)", "ocean_color (food)"],
+      "contextual_data": ["bathymetry (shelf preference)", "oceanographic (frontal zones)"],
+      "method": "Species distribution modeling (GLM, MaxEnt, Random Forest)",
+      "output": "Habitat suitability maps, future projections"
+    },
+    "climate_change_impacts": {
+      "objective": "Assess biological responses to warming",
+      "primary_data": ["biological (long-term trends)"],
+      "supporting_data": ["sst (warming signal)", "sea_ice (decline)", "ocean_color (productivity changes)"],
+      "contextual_data": ["reanalysis (baseline)", "bathymetry (regional context)"],
+      "method": "Time series analysis, regime shift detection",
+      "output": "Attribution of biological changes to climate drivers"
+    },
+    "bioregionalization": {
+      "objective": "Define ecological regions",
+      "primary_data": ["biological (community composition)"],
+      "supporting_data": ["sst (thermal zones)", "sea_ice (ice zones)", "oceanographic (fronts)"],
+      "contextual_data": ["bathymetry (depth zones)"],
+      "method": "Cluster analysis, classification",
+      "output": "Biogeographic regions, biodiversity hotspots"
+    }
+  },
+  "integration_challenges": {
+    "resolution_mismatch": "CPR ~5nm segments vs satellite 4-25km pixels",
+    "temporal_gaps": "Irregular CPR sampling vs daily satellite coverage",
+    "cloud_masking": "Ocean color has frequent gaps in Southern Ocean",
+    "validation": "Limited in-situ data for satellite product validation"
+  },
+  "recommended_tools": {
+    "spatial_matching": ["xarray", "pyresample", "rasterio"],
+    "temporal_alignment": ["pandas", "xarray"],
+    "visualization": ["matplotlib", "cartopy", "seaborn"],
+    "analysis": ["scipy", "scikit-learn", "statsmodels"],
+    "graph_visualization": ["networkx", "plotly", "cytoscape"]
+  }
+}

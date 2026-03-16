@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ GEBCO 2024 bathymetry}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} GEBCO\textbackslash{}_2024\textbackslash{}_bathymetry
+    \item \textbf{BlueAnt Category:} TOPOGRAPHY
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} GEBCO 2024 bathymetry
+    \item \textbf{License:} Must cite
+    \item \textbf{Authentication:} N/A
+\end{itemize}
+
+\section{Description}
+The GEBCO\textbackslash{}_2024 Grid is a global terrain model for ocean and land, providing elevation data, in meters, on a 15 arc-second interval grid of 43200 rows x 86400 columns, giving 3,732,480,000 data points. The data values are pixel-centre registered i.e. they refer to elevations, in meters, at the centre of grid cells.
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{https://www.bodc.ac.uk/data/open_download/gebco/gebco_2024/zip/}{https://www.bodc.ac.uk/data/open\textbackslash{}_download/gebco/gebco\textbackslash{}_2024/z...}
+    \item \textbf{Documentation URL:} \href{https://www.gebco.net/data_and_products/gridded_bathymetry_data/gebco_2024/}{https://www.gebco.net/data\textbackslash{}_and\textbackslash{}_products/gridded\textbackslash{}_bathymetry\textbackslash{}_d...}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\section{Citation}
+GEBCO Compilation Group (2024) GEBCO 2024 Grid (doi:10.5285/1c44ce99-0a0d-5f4f-e063-7086abc0ea0f)
+
+\section{Notes}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Postprocessing Required:} No
+    \item This is a metadata-only documentation. Download data via BlueAnt to inspect full structure.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\title{\textbf{Data Model Documentation} \\ GEBCO 2019 bathymetry}
+\author{BlueAnt Data Source}
+\date{Documented: March 12, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section*{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Dataset ID:} GEBCO\textbackslash{}_2019\textbackslash{}_bathymetry
+    \item \textbf{BlueAnt Category:} TOPOGRAPHY
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Title:} GEBCO 2019 bathymetry
+    \item \textbf{License:} Must cite
+    \item \textbf{Authentication:} N/A
+\end{itemize}
+
+\section{Description}
+The GEBCO\textbackslash{}_2019 Grid is the latest global bathymetric product released by the General Bathymetric Chart of the Oceans (GEBCO). The GEBCO\textbackslash{}_2019 product provides global coverage, spanning 89d 59' 52.5"N, 179d 59' 52.5"W to 89d 59' 52.5"S, 179d 59' 52.5"E on a 15 arc-second grid. It consists of 86400 rows x 43200 columns, giving 3,732,480,000 data points. The data values are pixel-centre registered i.e. they refer to elevations at the centre of grid cells.
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source URL:} \href{https://www.bodc.ac.uk/data/open_download/gebco/GEBCO_15SEC/zip/}{https://www.bodc.ac.uk/data/open\textbackslash{}_download/gebco/GEBCO\textbackslash{}_15SEC/...}
+    \item \textbf{Documentation URL:} \href{https://www.gebco.net/data_and_products/gridded_bathymetry_data/gebco_2019/gebco_2019_info.html}{https://www.gebco.net/data\textbackslash{}_and\textbackslash{}_products/gridded\textbackslash{}_bathymetry\textbackslash{}_d...}
+    \item \textbf{Download Method:} BlueAnt R package
+\end{itemize}
+
+\section{Citation}
+GEBCO Compilation Group (2019) GEBCO 2019 Grid. doi:10.5285/836f016a-33be-6ddc-e053-6c86abc0788e
+
+\section{Notes}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Postprocessing Required:} No
+    \item This is a metadata-only documentation. Download data via BlueAnt to inspect full structure.
+\end{itemize}
+
+\end{document}
