@@ -1297,5 +1297,65 @@
     "data_type": "gridded",
     "subgroup": "Sea Ice Indicators",
     "catalog": "cmems"
+  },
+  {
+    "category": "Sea Ice Observations",
+    "category_id": "seaice",
+    "name": "Sea Ice Mass Balance in the Antarctic (SIMBA)",
+    "description": "In-situ measurements of Antarctic sea ice collected as part of the Sea Ice Mass Balance in the Antarctic (SIMBA) program. Observations were carried out during a drift program of the Nathaniel B. Palmer icebreaker along the Bellingshausen Sea in fall 2007 and spring 2009. Includes ice thickness, snow depth, temperature profiles, and mass balance data from ice mass balance buoys.",
+    "source_url": null,
+    "doc_url": "https://doi.org/10.7265/N53F4MJ7",
+    "license": "As a condition of using these data, you must include a citation.",
+    "data_type": "in_situ",
+    "subgroup": "Sea Ice Indicators",
+    "catalog": "nsidc"
+  },
+  {
+    "category": "Sea Ice Observations",
+    "category_id": "seaice",
+    "name": "Seasonal Antarctic Sea Ice Extent Reconstructions, 1905-2020",
+    "description": "Reconstructed seasonal Antarctic sea ice extent for 1905 through 2020, with uncertainty estimates. Reconstructed extent ensembles are provided for the entire Southern Ocean and for five longitudinal sectors. Based on historical whaling records, ship observations, and satellite data to extend the sea ice record beyond the satellite era.",
+    "source_url": null,
+    "doc_url": "https://doi.org/10.7265/55x7-we68",
+    "license": "As a condition of using these data, you must include a citation.",
+    "data_type": "gridded",
+    "subgroup": "Sea Ice Indicators",
+    "catalog": "nsidc"
+  },
+  {
+    "category": "Sea Ice Observations",
+    "category_id": "seaice",
+    "name": "Gridded Monthly Sea Ice Extent and Concentration, 1850 Onward",
+    "description": "Gridded monthly sea ice extent and concentration from 1850 to 2017. Combines multiple historical data sources (ship observations, coastal station records, and satellite passive microwave data) to create a consistent long-term record on a 1-degree latitude by 1-degree longitude grid for both hemispheres.",
+    "source_url": null,
+    "doc_url": "https://doi.org/10.7265/jj4s-tq79",
+    "license": "As a condition of using these data, you must include a citation.",
+    "data_type": "gridded",
+    "subgroup": "Sea Ice Indicators",
+    "catalog": "nsidc"
+  },
+  {
+    "category": "Sea Ice Observations",
+    "category_id": "seaice",
+    "name": "Unified Sea Ice Thickness Climate Data Record, 1947 Onward",
+    "description": "A unified collection of Arctic and Antarctic sea ice draft, freeboard, and thickness observations from 1947 onward. Compiles measurements from submarines, moorings, drill holes, electromagnetic induction, airborne and satellite altimetry into a consistent format. Enables long-term analysis of sea ice thickness trends.",
+    "source_url": null,
+    "doc_url": "https://doi.org/10.7265/N5D50JXV",
+    "license": "As a condition of using these data, you must include a citation.",
+    "data_type": "in_situ",
+    "subgroup": "Sea Ice Freeboard",
+    "catalog": "nsidc"
+  },
+  {
+    "category": "Sea Ice Observations",
+    "category_id": "seaice",
+    "name": "Sea Ice Index, Version 4",
+    "description": "The Sea Ice Index provides a summary of Arctic and Antarctic sea ice extent and concentration derived from passive microwave satellite data. Includes daily and monthly images and data since 1978. Widely used as a standard reference for monitoring hemispheric sea ice extent anomalies and long-term trends.",
+    "source_url": null,
+    "doc_url": "https://nsidc.org/data/seaice_index/",
+    "license": "As a condition of using these data, you must include a citation.",
+    "data_type": "gridded",
+    "subgroup": "Sea Ice Indicators",
+    "catalog": "nsidc"
   }
 ]

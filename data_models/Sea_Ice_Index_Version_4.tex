@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\title{Data Model: Sea Ice Index, Version 4}
+\author{NSIDC -- National Snow and Ice Data Center}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Full Name:} Sea Ice Index, Version 4
+  \item \textbf{Short Name:} G02135
+  \item \textbf{Provider:} National Snow and Ice Data Center (NSIDC)
+  \item \textbf{Documentation:} \href{https://nsidc.org/data/seaice_index/}{NSIDC Sea Ice Index}
+  \item \textbf{License:} As a condition of using these data, you must include a citation.
+  \item \textbf{Catalog:} NSIDC
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Version:} 4
+  \item \textbf{Citation:} Cite as specified at \href{https://nsidc.org/data/G02135}{NSIDC G02135}
+\end{itemize}
+
+\section{Description}
+The Sea Ice Index provides a widely used summary of Arctic and Antarctic sea ice extent and concentration derived from passive microwave satellite data. The product includes daily and monthly extent values, concentration images, anomaly maps, and trend data since October 1978.
+
+It serves as the standard reference product for monitoring hemispheric-scale sea ice extent anomalies, long-term trends, and record-setting events. Data are derived from the NOAA/NSIDC Climate Data Record of Passive Microwave Sea Ice Concentration.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Date Range:} October 1978 -- present (updated regularly)
+  \item \textbf{Temporal Resolution:} Daily and monthly
+  \item \textbf{Update Frequency:} Daily (near-real-time updates)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Region:} Arctic and Antarctic (hemispheric)
+  \item \textbf{Spatial Resolution:} 25 km polar stereographic grid (NSIDC)
+  \item \textbf{Coordinate System:} NSIDC Polar Stereographic
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Format:} GeoTIFF, PNG, CSV, shapefiles
+  \item \textbf{Variables:} Sea ice extent (10$^6$ km$^2$), sea ice concentration (percentage), anomalies, trends
+  \item \textbf{Data Type:} Gridded satellite-derived summary product
+\end{itemize}
+
+\section{Data Quality}
+\begin{itemize}[leftmargin=*]
+  \item Based on well-validated passive microwave CDR algorithms
+  \item Near-real-time values may differ slightly from final processed values
+  \item Currently at Basic Level of Service at NSIDC
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+  \item NOAA/NSIDC Climate Data Record of Passive Microwave Sea Ice Concentration -- input data
+  \item Sea Ice Concentrations from Nimbus-7 SMMR and DMSP SSM/I-SSMIS -- underlying satellite data
+  \item Seasonal Antarctic Sea Ice Extent Reconstructions, 1905--2020 -- historical extension
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Landing Page:} \href{https://nsidc.org/data/seaice_index/}{https://nsidc.org/data/seaice\_index/}
+  \item \textbf{Data Page:} \href{https://nsidc.org/data/G02135}{https://nsidc.org/data/G02135}
+\end{itemize}
+
+\end{document}

@@ -19,6 +19,12 @@ The knowledge graph app (`data_models/knowledge_graph_app.html`) provides:
 - Collapsible metadata panels with LaTeX-rendered documentation
 - Force-directed layout with drag-to-pin and reset
 
+### Live Demo
+
+🌐 **[View the Interactive Knowledge Graph](https://YOUR_USERNAME.github.io/YOUR_REPO_NAME/)**
+
+The knowledge graph is automatically deployed via GitHub Pages. Replace `YOUR_USERNAME` and `YOUR_REPO_NAME` with your actual GitHub username and repository name.
+
 ### Running locally
 
 ```bash

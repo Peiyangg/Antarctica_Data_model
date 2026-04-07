@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\title{Data Model: Seasonal Antarctic Sea Ice Extent Reconstructions, 1905--2020}
+\author{NSIDC -- National Snow and Ice Data Center}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Full Name:} Seasonal Antarctic Sea Ice Extent Reconstructions, 1905--2020, Version 1
+  \item \textbf{Short Name:} G10039
+  \item \textbf{Provider:} National Snow and Ice Data Center (NSIDC)
+  \item \textbf{DOI:} \href{https://doi.org/10.7265/55x7-we68}{10.7265/55x7-we68}
+  \item \textbf{License:} As a condition of using these data, you must include a citation.
+  \item \textbf{Catalog:} NSIDC
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Version:} 1
+  \item \textbf{Citation:} Cite as specified at \href{https://nsidc.org/data/G10039}{NSIDC G10039}
+\end{itemize}
+
+\section{Description}
+Reconstructed seasonal Antarctic sea ice extent (SIE) for 1905 through 2020, provided with uncertainty estimates. Extent ensembles are given for the entire Southern Ocean and for five longitudinal sectors (Weddell Sea, Indian Ocean, Western Pacific, Ross Sea, Bellingshausen-Amundsen Seas).
+
+The reconstruction combines historical whaling catch records, ship-based observations, and satellite passive microwave data to extend the Antarctic sea ice record more than 70 years beyond the satellite era. This enables long-term trend analysis and centennial-scale variability assessment.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Date Range:} 1905 -- 2020
+  \item \textbf{Temporal Resolution:} Seasonal (four seasons per year)
+  \item \textbf{Update Frequency:} Static (published dataset)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Region:} Southern Ocean, circumpolar
+  \item \textbf{Sectors:} Weddell Sea, Indian Ocean, Western Pacific, Ross Sea, Bellingshausen-Amundsen Seas
+  \item \textbf{Spatial Resolution:} Hemispheric and sectoral aggregates
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Format:} NetCDF / CSV
+  \item \textbf{Variables:} Seasonal sea ice extent (10$^6$ km$^2$), reconstruction uncertainty ensembles
+  \item \textbf{Data Type:} Gridded reconstruction
+\end{itemize}
+
+\section{Data Quality}
+\begin{itemize}[leftmargin=*]
+  \item Uncertainty estimates provided as ensemble spread
+  \item Pre-satellite era relies on sparse historical proxies (whaling records)
+  \item Satellite-era values validated against standard passive microwave products
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+  \item Sea Ice Index, Version 4 -- standard satellite-era extent reference
+  \item Gridded Monthly Sea Ice Extent and Concentration, 1850 Onward -- longer historical gridded record
+  \item NOAA/NSIDC Climate Data Record of Passive Microwave Sea Ice Concentration -- satellite-era input
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Landing Page:} \href{https://nsidc.org/data/G10039}{https://nsidc.org/data/G10039}
+  \item \textbf{DOI:} \href{https://doi.org/10.7265/55x7-we68}{https://doi.org/10.7265/55x7-we68}
+\end{itemize}
+
+\end{document}

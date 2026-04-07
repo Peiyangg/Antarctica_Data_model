@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\title{Data Model: Sea Ice Mass Balance in the Antarctic (SIMBA)}
+\author{NSIDC -- National Snow and Ice Data Center}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Full Name:} Sea Ice Mass Balance in the Antarctic (SIMBA), Version 1
+  \item \textbf{Short Name:} G10014
+  \item \textbf{Provider:} National Snow and Ice Data Center (NSIDC)
+  \item \textbf{DOI:} \href{https://doi.org/10.7265/N53F4MJ7}{10.7265/N53F4MJ7}
+  \item \textbf{License:} As a condition of using these data, you must include a citation.
+  \item \textbf{Catalog:} NSIDC
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Version:} 1
+  \item \textbf{Citation:} Cite as specified at \href{https://nsidc.org/data/G10014}{NSIDC G10014}
+\end{itemize}
+
+\section{Description}
+This data set provides in-situ measurements of Antarctic sea ice collected as part of the Sea Ice Mass Balance in the Antarctic (SIMBA) program. The observation program was carried out during drift campaigns of the Nathaniel B.\ Palmer icebreaker along the Bellingshausen Sea in fall 2007 and spring 2009. Measurements include ice thickness, snow depth, temperature profiles through the ice and snow column, and mass balance data from autonomous ice mass balance buoys deployed on sea ice floes.
+
+SIMBA provides direct physical measurements of sea ice properties that complement satellite-derived estimates of ice concentration and extent.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Date Range:} October 2007 -- March 2009
+  \item \textbf{Temporal Resolution:} Event-based (drift campaign observations)
+  \item \textbf{Update Frequency:} Static (completed campaign)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Region:} Bellingshausen Sea, Antarctic
+  \item \textbf{Spatial Resolution:} Point measurements along drift tracks
+  \item \textbf{Coordinate System:} WGS 84
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Format:} ASCII / CSV
+  \item \textbf{Variables:} Ice thickness, snow depth, ice and snow temperature profiles, mass balance fluxes
+  \item \textbf{Data Type:} In-situ field observation
+\end{itemize}
+
+\section{Data Quality}
+\begin{itemize}[leftmargin=*]
+  \item Direct field measurements with documented instrument calibration
+  \item Limited spatial coverage (Bellingshausen Sea drift tracks only)
+  \item Short temporal extent (two campaigns)
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+  \item ATLAS/ICESat-2 L3B Gridded Sea Ice Freeboard -- satellite freeboard for thickness estimation
+  \item Unified Sea Ice Thickness Climate Data Record -- compiles multiple thickness data sources
+  \item Sea Ice Concentrations from Nimbus-7 SMMR and DMSP SSM/I-SSMIS -- passive microwave concentration
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Landing Page:} \href{https://nsidc.org/data/G10014}{https://nsidc.org/data/G10014}
+  \item \textbf{DOI:} \href{https://doi.org/10.7265/N53F4MJ7}{https://doi.org/10.7265/N53F4MJ7}
+\end{itemize}
+
+\end{document}

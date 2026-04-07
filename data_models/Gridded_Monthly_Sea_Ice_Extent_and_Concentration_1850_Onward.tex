@@ -1,0 +1,76 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\title{Data Model: Gridded Monthly Sea Ice Extent and Concentration, 1850 Onward}
+\author{NSIDC -- National Snow and Ice Data Center}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Dataset Identification}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Full Name:} Gridded Monthly Sea Ice Extent and Concentration, 1850 Onward, Version 2
+  \item \textbf{Short Name:} G10010
+  \item \textbf{Provider:} National Snow and Ice Data Center (NSIDC)
+  \item \textbf{DOI:} \href{https://doi.org/10.7265/jj4s-tq79}{10.7265/jj4s-tq79}
+  \item \textbf{License:} As a condition of using these data, you must include a citation.
+  \item \textbf{Catalog:} NSIDC
+\end{itemize}
+
+\section{Metadata}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Version:} 2
+  \item \textbf{Citation:} Cite as specified at \href{https://nsidc.org/data/G10010}{NSIDC G10010}
+\end{itemize}
+
+\section{Description}
+Gridded monthly sea ice extent and concentration from 1850 to 2017 for both the Arctic and Antarctic. This product combines multiple historical data sources --- ship observations, coastal station records, and satellite passive microwave data --- to create a consistent long-term record on a 1-degree latitude by 1-degree longitude grid.
+
+The dataset bridges the gap between pre-satellite historical observations and the modern satellite record, enabling analysis of sea ice variability and trends over more than 160 years.
+
+\section{Temporal Coverage}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Date Range:} January 1850 -- December 2017
+  \item \textbf{Temporal Resolution:} Monthly
+  \item \textbf{Update Frequency:} Static (Version 2)
+\end{itemize}
+
+\section{Spatial Coverage}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Region:} Global (Arctic and Antarctic)
+  \item \textbf{Spatial Resolution:} 1\textdegree{} $\times$ 1\textdegree{} latitude-longitude grid
+  \item \textbf{Coordinate System:} WGS 84
+\end{itemize}
+
+\section{Data Structure}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Format:} NetCDF
+  \item \textbf{Variables:} Sea ice extent (binary), sea ice concentration (fraction 0--1)
+  \item \textbf{Data Type:} Gridded monthly fields
+\end{itemize}
+
+\section{Data Quality}
+\begin{itemize}[leftmargin=*]
+  \item Pre-satellite era (1850--1978) based on limited ship and station records; higher uncertainty
+  \item Satellite era (1979--2017) based on well-calibrated passive microwave data
+  \item Currently at Basic Level of Service at NSIDC
+\end{itemize}
+
+\section{Related Datasets}
+\begin{itemize}[leftmargin=*]
+  \item Seasonal Antarctic Sea Ice Extent Reconstructions, 1905--2020 -- sectoral reconstructions
+  \item Sea Ice Index, Version 4 -- satellite-era summary product
+  \item NOAA/NSIDC Climate Data Record of Passive Microwave Sea Ice Concentration -- satellite-era input
+\end{itemize}
+
+\section{Data Access}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Landing Page:} \href{https://nsidc.org/data/G10010}{https://nsidc.org/data/G10010}
+  \item \textbf{DOI:} \href{https://doi.org/10.7265/jj4s-tq79}{https://doi.org/10.7265/jj4s-tq79}
+\end{itemize}
+
+\end{document}

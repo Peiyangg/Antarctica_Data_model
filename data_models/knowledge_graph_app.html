@@ -94,6 +94,7 @@ body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f7fa; overflow
 .filter-btn.active { background: #2c3e50; color: white; border-color: #2c3e50; }
 .filter-btn.active[data-catalog="blueant"] { background: #2980B9; border-color: #2980B9; }
 .filter-btn.active[data-catalog="cmems"] { background: #27AE60; border-color: #27AE60; }
+.filter-btn.active[data-catalog="nsidc"] { background: #8E44AD; border-color: #8E44AD; }
 
 /* Collapsible sections */
 .section-header { display: flex; align-items: center; cursor: pointer; padding: 14px 18px;
@@ -117,9 +118,10 @@ body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f7fa; overflow
       <div id="filter-bar">
         <span class="filter-label">Data Catalog:</span>
         <span id="catalog-filter">
-          <span class="filter-btn active" data-catalog="all" onclick="setCatalogFilter('all')">All (106)</span>
+          <span class="filter-btn active" data-catalog="all" onclick="setCatalogFilter('all')">All (111)</span>
           <span class="filter-btn" data-catalog="blueant" onclick="setCatalogFilter('blueant')">BlueAnt (99)</span>
           <span class="filter-btn" data-catalog="cmems" onclick="setCatalogFilter('cmems')">CMEMS (7)</span>
+          <span class="filter-btn" data-catalog="nsidc" onclick="setCatalogFilter('nsidc')">NSIDC (5)</span>
         </span>
       </div>
       <div id="breadcrumb"><span id="breadcrumb-text">All Categories</span></div>
@@ -269,6 +271,11 @@ let currentSim = null;
 let layoutFrozen = false;
 let _overviewRefs = null;  // {nodes, links, nodeG, linkLine, linkLabel}
 let _drillRefs = null;     // {nodes, links, nodeG, linkLine}
+
+// Top-pick catalogs get a star prefix
+const TOP_PICK_CATALOGS = new Set(["cmems", "nsidc"]);
+function isTopPick(src) { return src && TOP_PICK_CATALOGS.has(src.catalog); }
+function starPrefix(src) { return isTopPick(src) ? "\u2605 " : ""; }
 
 // Data type colors (for source-level nodes)
 const DATA_TYPE_COLORS = {
@@ -824,10 +831,11 @@ function drillDownSubgroup(cat, subgroupName) {
           .style("fill", "white").style("font-size", "13px").text(line);
       });
     } else {
+      const prefix = starPrefix(d.sourceData);
       let name = d.label.length > 35 ? d.label.substring(0, 33) + "..." : d.label;
       el.append("text").attr("class", "node-label")
         .attr("dy", d.r + 16).style("font-size", "12px")
-        .text(name);
+        .text(prefix + name);
     }
   });
 
@@ -911,10 +919,11 @@ function renderFlatDrillDown(cat, sources, w, h) {
           .style("fill", "white").style("font-size", "15px").text(line);
       });
     } else {
+      const prefix = starPrefix(d.sourceData);
       let name = d.label.length > 35 ? d.label.substring(0, 33) + "..." : d.label;
       el.append("text").attr("class", "node-label")
         .attr("dy", d.r + 16).style("font-size", "12px")
-        .text(name);
+        .text(prefix + name);
     }
   });
 
@@ -1095,9 +1104,10 @@ function showSubgroupSourcesPanel(cat, subgroupName, sources) {
     const dtColor = DATA_TYPE_COLORS[s.data_type] || '#999';
     const dtLabel = DATA_TYPE_LABELS[s.data_type] || s.data_type;
     const derivesTag = s.derives_from ? ` <span style="font-size:12px;color:#e74c3c">→ derived</span>` : '';
+    const star = isTopPick(s) ? '<span style="color:#F1C40F;margin-right:3px" title="Top Pick">★</span>' : '';
     html += `
     <div class="source-item" id="src-item-${i}" onclick="selectSubgroupSource(${i}, '${cat.id}', '${subgroupName.replace(/'/g, "\\\'")}')">
-      <div class="source-name"><span class="badge" style="background:${dtColor};font-size:11px;padding:1px 6px;margin-right:4px">${dtLabel}</span>${s.name}${derivesTag}</div>
+      <div class="source-name"><span class="badge" style="background:${dtColor};font-size:11px;padding:1px 6px;margin-right:4px">${dtLabel}</span>${star}${s.name}${derivesTag}</div>
       <div class="source-desc">${shortDesc}</div>
     </div>`;
   });
@@ -1143,9 +1153,10 @@ function showCategoryInfoWithSources(cat, sources) {
     const dtColor = DATA_TYPE_COLORS[s.data_type] || '#999';
     const dtLabel = DATA_TYPE_LABELS[s.data_type] || s.data_type;
     const derivesTag = s.derives_from ? ` <span style="font-size:12px;color:#e74c3c">→ derived</span>` : '';
+    const star = isTopPick(s) ? '<span style="color:#F1C40F;margin-right:3px" title="Top Pick">★</span>' : '';
     html += `
     <div class="source-item" id="src-item-${i}" onclick="selectSourceFromList(${i}, '${cat.id}')">
-      <div class="source-name"><span class="badge" style="background:${dtColor};font-size:11px;padding:1px 6px;margin-right:4px">${dtLabel}</span>${s.name}${derivesTag}</div>
+      <div class="source-name"><span class="badge" style="background:${dtColor};font-size:11px;padding:1px 6px;margin-right:4px">${dtLabel}</span>${star}${s.name}${derivesTag}</div>
       <div class="source-desc">${shortDesc}</div>
     </div>`;
   });
